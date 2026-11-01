@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="zh-cn" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>题型补全五：数据通路、控制器、流水线与并行 | lost.in</title><meta name="author" content="lost.in"><meta name="copyright" content="lost.in"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="对应王道§5.1—5.7。控制信号不能离开数据通路图硬背；停顿拍数不能离开结果的产生和使用时刻硬背。  C1 单总线执行段：2009统考原图逐拍推导讲义原题：PDF第148—149页，ADD (R1),R0语义为M[R1]\leftarrow R0+M[R1]。MAR始终驱动外部地址总线；内部总线单源，多目的可同拍接收。沿原题取指表的模型，MAR先装入，下一拍完成一次主存读写。  查看前页及控制信">
+<meta property="og:type" content="website">
+<meta property="og:title" content="题型补全五：数据通路、控制器、流水线与并行">
+<meta property="og:url" content="https://00lostin00.github.io/ZYK_408/co/problems/cpu/index.html">
+<meta property="og:site_name" content="lost.in">
+<meta property="og:description" content="对应王道§5.1—5.7。控制信号不能离开数据通路图硬背；停顿拍数不能离开结果的产生和使用时刻硬背。  C1 单总线执行段：2009统考原图逐拍推导讲义原题：PDF第148—149页，ADD (R1),R0语义为M[R1]\leftarrow R0+M[R1]。MAR始终驱动外部地址总线；内部总线单源，多目的可同拍接收。沿原题取指表的模型，MAR先装入，下一拍完成一次主存读写。  查看前页及控制信">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://00lostin00.github.io/images/tx.jpg">
+<meta property="article:published_time" content="2026-11-01T23:13:07.679Z">
+<meta property="article:modified_time" content="2026-11-01T23:13:07.679Z">
+<meta property="article:author" content="lost.in">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://00lostin00.github.io/images/tx.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/images/mrs.jpg"><link rel="canonical" href="https://00lostin00.github.io/ZYK_408/co/problems/cpu/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"><link rel="preconnect" href="//busuanzi.ibruce.info"><link rel="stylesheet" href="/css/index.css?v=5.5.2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.12.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '题型补全五：数据通路、控制器、流水线与并行',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'page'
+}</script><link rel="stylesheet" href="/css/transpancy.css"><link rel="stylesheet" href="/co-notes.css"><meta name="generator" content="Hexo 8.1.1"></head><body><div id="web_bg" style="background-image: url(https://t.alcy.cc/fj);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/images/tx.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">9</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">5</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="https://00lostin00.github.io/"><i class="fa-fw fas fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/gossip/"><i class="fa-fw fas fa-gamepad"></i><span> 闲话</span></a></div><div class="menus_item"><a class="site-page" href="/algo/"><i class="fa-fw fas fa-book-open"></i><span> 算法档案</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-fish"></i><span> 考研</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/ZYK/"><i class="fa-fw fas fa-gamepad"></i><span> 专业课</span></a></li><li><a class="site-page child" href="/ZYK_408/co/"><i class="fa-fw fas fa-microchip"></i><span> 计算机组成原理</span></a></li><li><a class="site-page child" href="/categories/math/"><i class="fa-fw fas fa-tools"></i><span> 数学</span></a></li><li><a class="site-page child" href="/categories/english/"><i class="fa-fw fas fa-anchor"></i><span> 英语</span></a></li><li><a class="site-page child" href="/Politics/"><i class="fa-fw fas fa-gamepad"></i><span> 政治</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background-image: url(https://t.alcy.cc/fj);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">lost.in</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="https://00lostin00.github.io/"><i class="fa-fw fas fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/gossip/"><i class="fa-fw fas fa-gamepad"></i><span> 闲话</span></a></div><div class="menus_item"><a class="site-page" href="/algo/"><i class="fa-fw fas fa-book-open"></i><span> 算法档案</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-fish"></i><span> 考研</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/ZYK/"><i class="fa-fw fas fa-gamepad"></i><span> 专业课</span></a></li><li><a class="site-page child" href="/ZYK_408/co/"><i class="fa-fw fas fa-microchip"></i><span> 计算机组成原理</span></a></li><li><a class="site-page child" href="/categories/math/"><i class="fa-fw fas fa-tools"></i><span> 数学</span></a></li><li><a class="site-page child" href="/categories/english/"><i class="fa-fw fas fa-anchor"></i><span> 英语</span></a></li><li><a class="site-page child" href="/Politics/"><i class="fa-fw fas fa-gamepad"></i><span> 政治</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title">题型补全五：数据通路、控制器、流水线与并行</h1></div></header><main class="layout" id="content-inner"><div id="page"><div class="top-img" style="background-image: url(https://t.alcy.cc/fj);"></div><div class="container" id="article-container"><div class="co-notes-content"><p>对应王道§5.1—5.7。控制信号不能离开数据通路图硬背；停顿拍数不能离开结果的产生和使用时刻硬背。</p>
+<p><span id="c1"></span></p>
+<h2 id="C1-单总线执行段：2009统考原图逐拍推导"><a href="#C1-单总线执行段：2009统考原图逐拍推导" class="headerlink" title="C1 单总线执行段：2009统考原图逐拍推导"></a>C1 单总线执行段：2009统考原图逐拍推导</h2><p><strong>讲义原题：</strong>PDF第148—149页，<code>ADD (R1),R0</code>语义为<script type="math/tex">M[R1]\leftarrow R0+M[R1]</script>。MAR始终驱动外部地址总线；内部总线单源，多目的可同拍接收。沿原题取指表的模型，MAR先装入，下一拍完成一次主存读写。</p>
+<p><img src="/images/408-co/oxygen/p149.png" alt="氧气讲义第149页：原题通路与取指表"></p>
+<p><a href="/images/408-co/oxygen/p148.png">查看前页及控制信号定义</a></p>
+<p><strong>怎样想：</strong>先列数据链：R1→MAR，M[MAR]→MDR，R0→A，A+MDR→AC，AC→MDR，MDR→主存。R1是地址，R0是加数；最后写主存，不能误写R1。</p>
+<table>
+<thead>
+<tr>
+<th>拍</th>
+<th>功能</th>
+<th>置1的控制信号</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C5</td>
+<td>MAR←R1</td>
+<td>R1out、MARin</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>MDR←M[MAR]；A←R0</td>
+<td>MemR、MDRinE、R0out、Ain</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>AC←A+MDR</td>
+<td>MDRout、ADD、ACin</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>MDR←AC</td>
+<td>ACout、MDRin</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>M[MAR]←MDR</td>
+<td>MemW</td>
+</tr>
+</tbody></table>
+<p>C6外部数据总线装MDR，与R0占内部总线不冲突，按图可并行。C7不能同时让R0和MDR驱动内部总线；C8不能既用AC驱动总线，又要求另一个源占总线。整个执行阶段保持MAR中的R1地址。</p>
+<p><strong>验算与变式：</strong>若R1=100H、R0=3、M[100H]=5，最终M[100H]=8，R0与R1不变；数据读一次、写一次。若存储器需额外等待，C6/C9按握手扩展；若图中加数暂存器和结果寄存器改名Y/Z，必须沿连接重写信号。本表不是所有CPU的固定五拍。</p>
+<p><span id="c2"></span></p>
+<h2 id="C2-单周期、多周期与流水周期"><a href="#C2-单周期、多周期与流水周期" class="headerlink" title="C2 单周期、多周期与流水周期"></a>C2 单周期、多周期与流水周期</h2><p><strong>讲义依据：</strong>PDF第178页2018题给五个子功能延迟80、50、50、70、50ps，流水寄存器20ps。下列100条指令比较为补充变式，假设每条都经过五阶段、无冒险。</p>
+<p><img src="/images/408-co/oxygen/p178.png" alt="氧气讲义第178页：组合延迟与流水寄存器"></p>
+<p>组合路径总300ps，单周期时钟至少300ps（本变式忽略其他寄存器开销）；流水周期=max(80,50,50,70,50)+20=100ps。100条流水需100+5−1=104周期，10400ps；单周期需30000ps，加速<script type="math/tex">30000/10400\approx2.8846</script>。</p>
+<p><strong>延迟问题：</strong>单条在流水内历时5×100=500ps，反而比单周期的300ps更长；改善的是批量吞吐率。不能把加速比写成流水段数5，也不能忽略最长段与寄存器开销。</p>
+<p><strong>多周期变式：</strong>短时钟取100ps，若ALU指令占4周期、load占5周期、store占4周期，动态比例50%、30%、20%，CPI=4.3，平均430ps/条；与上述单周期300ps相比并不更快，需结合实际阶段拆分和时钟设计评价。指令周期、机器周期、时钟周期不是同义词。</p>
+<p><strong>数据通路变式：</strong>已有双读寄存器堆、ALU加法、load/store通路，新增<code>addi</code>所需立即数扩展和ALU输入选择若均已存在，可能只需控制译码；新增乘法若没有乘法器或迭代硬件，则不能只改一位控制信号。先写语义再查来源、运算、目的是否连通。</p>
+<p><span id="c3"></span></p>
+<h2 id="C3-微命令分组、微地址与控存容量"><a href="#C3-微命令分组、微地址与控存容量" class="headerlink" title="C3 微命令分组、微地址与控存容量"></a>C3 微命令分组、微地址与控存容量</h2><p><strong>讲义依据：</strong>PDF第201页手写图区分机器指令→微程序→微指令→微命令，以及相容/互斥、操作控制与顺序控制字段。下列数值为补充变式。</p>
+<p><img src="/images/408-co/oxygen/p201.png" alt="氧气讲义第201页：微程序层次与编码笔记"></p>
+<p><strong>题目：</strong>三组互斥微命令分别7、5、3条，各含“不发命令”；组间可同时发。控存256字，显式下地址，另有2位条件选择，求微指令长度与容量。</p>
+<p>字段位数分别ceil(log2 8)=3、ceil(log2 6)=3、ceil(log2 4)=2，共8位；下地址8位，条件2位，总18位，控存256×18=4608bit=576B。若直接控制每命令1位，则15+8+2=25位，共6400bit，不是仍算18位。</p>
+<p><strong>分组检验：</strong>单总线PCout与R0out互斥，可同组单选；PCout与MARin必须能相容，不能放同一个只能选一条命令的字段。含5条命令的组要6种编码，未用的两个3位码不能随意另解成合法并行组合。</p>
+<p><strong>后继地址变式：</strong>若改由微PC+1产生顺序地址、分支时才另作转移，字长要按新的实际字段重新算；不能一律保留8位显式下地址，也不能无条件删掉它。机器PC指向主存指令，微地址寄存器指向控存微指令，二者所在层次不同。</p>
+<p><strong>验算：</strong>微指令的每一位都必须有用途或明确保留；控存容量=字数×微指令总字长。微程序控制器读出微指令产生控制，硬布线控制器由操作码、时序、标志等通过逻辑产生控制。</p>
+<p><span id="c4"></span></p>
+<h2 id="C4-RAW、转发、load-use与store使用时刻"><a href="#C4-RAW、转发、load-use与store使用时刻" class="headerlink" title="C4 RAW、转发、load-use与store使用时刻"></a>C4 RAW、转发、load-use与store使用时刻</h2><p><strong>题目（补充变式，对应讲义PDF第168—170页）：</strong>五段IF/ID/EX/MEM/WB，顺序单发射；同周期寄存器堆先写后读；ALU值EX末、load值MEM末产生。分析<code>lw r1,0(r2); add r3,r1,r4; sub r5,r3,r6</code>。</p>
+<p><strong>完整转发：</strong>第二条原拟周期4进EX，但load值周期4末才产生，所以加一拍。第三条取第二条EX末结果，可直接转发。</p>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>lw</td>
+<td>IF</td>
+<td>ID</td>
+<td>EX</td>
+<td>MEM</td>
+<td>WB</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>add</td>
+<td>—</td>
+<td>IF</td>
+<td>ID</td>
+<td>ID停</td>
+<td>EX</td>
+<td>MEM</td>
+<td>WB</td>
+<td>—</td>
+</tr>
+<tr>
+<td>sub</td>
+<td>—</td>
+<td>—</td>
+<td>IF</td>
+<td>IF停</td>
+<td>ID</td>
+<td>EX</td>
+<td>MEM</td>
+<td>WB</td>
+</tr>
+</tbody></table>
+<p>合8周期，n+4+1。停顿时冻结PC、IF/ID并向EX插气泡，让前面的lw继续前进。</p>
+<p><strong>无转发：</strong>add必须在周期5的ID读到lw写回，周期6 EX、8 WB；sub在周期8 ID、9 EX、11 WB。总11周期。若同周期写读不允许，两处还需等待，不能沿用11。</p>
+<p><strong>store变式：</strong><code>lw r1,0(r2); sw r1,0(r3)</code>中r1是MEM阶段要写的数据；若存在专门的store数据转发，可不额外停。<code>sw r4,0(r1)</code>中r1在EX算地址就要用，通常仍需1拍。看图有没有相应旁路，而不是只看相邻指令是否用了同一寄存器。</p>
+<p><strong>其他相关：</strong>顺序五段且读在ID、写在WB时，WAR/WAW一般不形成这种流水冒险；乱序或不同延迟实现可能需要重命名与顺序提交。相同寄存器名不自动意味着RAW，要检查前写后读方向。</p>
+<p><span id="c5"></span></p>
+<h2 id="C5-充排、结构冒险、分支冲刷与平均CPI"><a href="#C5-充排、结构冒险、分支冲刷与平均CPI" class="headerlink" title="C5 充排、结构冒险、分支冲刷与平均CPI"></a>C5 充排、结构冒险、分支冲刷与平均CPI</h2><p><strong>讲义原题：</strong>PDF第175页2013题：主频1.03GHz、4级流水、100条指令、无阻塞。时间=(100+4−1)/1.03GHz=100ns，吞吐率100/100ns=<script type="math/tex">1.0\times10^9</script>条/s，选C。直接答主频1.03GIPS遗漏充排。</p>
+<p><img src="/images/408-co/oxygen/p175.png" alt="氧气讲义第175页：有限条数的吞吐率"></p>
+<p><strong>分支变式：</strong>五段预测不跳，分支EX末判定、下一周期取目标。判定时有两条错误路径指令在ID/IF，跳转须冲刷2条。若20%指令是分支、其中10%预测错，长程序分支CPI开销0.2×0.1×2=0.04，合1.04。若所有指令中已有2%预测错，不再乘20%。</p>
+<p><strong>Cache停顿变式：</strong>每指令取指1次，另有0.3次数据访问，统一缺失率2%、每次额外50周期，无重叠，则再加(1+0.3)×0.02×50=1.3，合CPI2.34。若题给基础CPI已含缺失停顿，不能重复加。</p>
+<p><strong>结构冒险：</strong>同一个单端口存储器若同时需IF取指和MEM读写，会冲突；分离指令/数据Cache主要缓解此类资源冲突，不保证解决所有RAW和分支冒险。分支判定提前到ID会减少错误路径长度，但若比较值尚未到达，仍可能等待。</p>
+<p><strong>验算：</strong>有限串总周期=理想充排+实际停顿+实际冲刷，注意重叠的处罚不能直接重复相加；长程序用平均CPI时再乘总指令数/频率。</p>
+<p><span id="c6"></span></p>
+<h2 id="C6-故障、陷阱、终止与外部中断"><a href="#C6-故障、陷阱、终止与外部中断" class="headerlink" title="C6 故障、陷阱、终止与外部中断"></a>C6 故障、陷阱、终止与外部中断</h2><p><strong>讲义依据：</strong>PDF第212页的手写流程强调异常/中断响应、保存断点与程序状态。下列事件归类为补充变式。</p>
+<p><img src="/images/408-co/oxygen/p212.png" alt="氧气讲义第212页：响应与处理流程"></p>
+<p><strong>题目：</strong>执行load缺页、执行断点指令、DMA完成、不可恢复硬件错误各属何类？返回哪里？CPU硬件与服务程序各做什么？</p>
+<p><strong>过程：</strong>缺页是同步故障，页调入后通常重执行故障load，保存足以重启该指令的断点；断点是主动触发的陷阱，返回位置按ISA约定，通常为后继位置；DMA完成是设备发来的外部异步中断；不可恢复错误可能属终止类，不保证有可恢复返回点。具体异常术语和PC语义以题设/ISA为准。</p>
+<p>硬件响应通常保存必要的PC与状态、调整执行权限和中断允许状态、确定入口并转入处理程序；服务软件再保存所需通用寄存器、处理事件、恢复现场、执行异常/中断返回。不能把所有通用寄存器保存都无条件算成硬件自动完成。</p>
+<p><strong>条件变化：</strong>TLB miss若硬件遍历页表成功，不一定进入软件异常处理；Cache miss通常由硬件填充，不等于缺页。关可屏蔽外中断不意味着缺页、除零等同步异常一律被屏蔽，也不意味着NMI必定被屏蔽。中断返回要恢复状态，普通函数ret不能随意替代。</p>
+<p><strong>验算：</strong>先判断事件是否由当前指令直接导致，再判断能否重启、保存哪个断点；故障重试后应执行一次正确的逻辑操作，不能跳过未完成load。</p>
+<p><span id="c7"></span></p>
+<h2 id="C7-多发射、SIMD、多线程、多核与共享缓存"><a href="#C7-多发射、SIMD、多线程、多核与共享缓存" class="headerlink" title="C7 多发射、SIMD、多线程、多核与共享缓存"></a>C7 多发射、SIMD、多线程、多核与共享缓存</h2><p><strong>题目（补充变式）：</strong>双发射、顺序处理器每周期最多1条load和1条ALU，两条同拍指令不可相关；忽略其他资源冲突。序列L1、A1(依赖L1)、L2、A2(依赖L2)，load延迟使结果下一周期可用。求发射排程，并辨析SIMD/SMT/多核。</p>
+<p>周期1发L1；周期2发A1与L2（独立且资源不同）；周期3发A2，四条用3个发射周期，平均IPC=4/3。这是发射窗口统计，完整执行时间还需尾部流水阶段；理想“每周期2条”只是上限。同拍不能发L1与依赖它的A1。</p>
+<p>SIMD是一条指令对多个数据元素执行同类操作；超标量多发射一周期可发多条独立指令；SMT使一个核在同一周期从多个硬件线程选指令、共享核内执行资源；多核有多个核心。SMT的两个逻辑处理器不能无条件当作两个完整物理核。</p>
+<p><strong>共享存储变式：</strong>两个核各自Cache都有同一个共享变量，核0写后核1应读到符合一致性协议的新值；缓存一致性维护副本关系，内存一致性模型约束不同操作的可观察顺序，二者不能混称。题目给写失效协议时，一核写使其他副本失效，不能仍把旧副本计为后续命中。</p>
+<p>两个线程改不同变量，若变量恰在同一Cache行，也可能反复迁移/失效，称伪共享；将变量分置不同对齐行可能改善。真正共享的同一计数器加一还需要原子性/同步，单靠缓存一致性不保证两个读改写不丢更新。并行加速上限用<a href="/ZYK_408/co/problems/system/#s4">S4</a>的原时间比例计算。</p>
+<nav class="co-notes-nav" aria-label="计组笔记导航"><a href="/ZYK_408/co/">章节目录</a><a href="/ZYK_408/co/wangdao/">王道习题</a><a href="/ZYK_408/co/complete/">完整学习版</a></nav></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/images/tx.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"></div><div class="author-info-name">lost.in</div><div class="author-info-description">仔细看清楚，他年去旅行</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">9</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">5</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/00lostin00"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><!-- 对 Codeforces 做特殊处理，其他的还是用 Font Awesome--><a class="social-icon" href="https://github.com/00lostin00" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><!-- 对 Codeforces 做特殊处理，其他的还是用 Font Awesome--><a class="social-icon" href="https://space.bilibili.com/487246708" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #00A1D6;"></i></a><!-- 对 Codeforces 做特殊处理，其他的还是用 Font Awesome--><a class="social-icon" href="https://www.zhihu.com/people/lou-kong-83-23" target="_blank" title="Zhihu"><i class="fab fa-zhihu" style="color: #0084ff;"></i></a><!-- 对 Codeforces 做特殊处理，其他的还是用 Font Awesome--><a class="social-icon" href="https://codeforces.com/profile/lost.in" target="_blank" title="Codeforces"><img class="cf-icon" src="/images/cflogo.svg" alt="Codeforces" style="width: 25px; height: 20px;"></a><!-- 对 Codeforces 做特殊处理，其他的还是用 Font Awesome--><a class="social-icon" href="mailto:1409423207@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#C1-%E5%8D%95%E6%80%BB%E7%BA%BF%E6%89%A7%E8%A1%8C%E6%AE%B5%EF%BC%9A2009%E7%BB%9F%E8%80%83%E5%8E%9F%E5%9B%BE%E9%80%90%E6%8B%8D%E6%8E%A8%E5%AF%BC"><span class="toc-text">C1 单总线执行段：2009统考原图逐拍推导</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#C2-%E5%8D%95%E5%91%A8%E6%9C%9F%E3%80%81%E5%A4%9A%E5%91%A8%E6%9C%9F%E4%B8%8E%E6%B5%81%E6%B0%B4%E5%91%A8%E6%9C%9F"><span class="toc-text">C2 单周期、多周期与流水周期</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#C3-%E5%BE%AE%E5%91%BD%E4%BB%A4%E5%88%86%E7%BB%84%E3%80%81%E5%BE%AE%E5%9C%B0%E5%9D%80%E4%B8%8E%E6%8E%A7%E5%AD%98%E5%AE%B9%E9%87%8F"><span class="toc-text">C3 微命令分组、微地址与控存容量</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#C4-RAW%E3%80%81%E8%BD%AC%E5%8F%91%E3%80%81load-use%E4%B8%8Estore%E4%BD%BF%E7%94%A8%E6%97%B6%E5%88%BB"><span class="toc-text">C4 RAW、转发、load-use与store使用时刻</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#C5-%E5%85%85%E6%8E%92%E3%80%81%E7%BB%93%E6%9E%84%E5%86%92%E9%99%A9%E3%80%81%E5%88%86%E6%94%AF%E5%86%B2%E5%88%B7%E4%B8%8E%E5%B9%B3%E5%9D%87CPI"><span class="toc-text">C5 充排、结构冒险、分支冲刷与平均CPI</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#C6-%E6%95%85%E9%9A%9C%E3%80%81%E9%99%B7%E9%98%B1%E3%80%81%E7%BB%88%E6%AD%A2%E4%B8%8E%E5%A4%96%E9%83%A8%E4%B8%AD%E6%96%AD"><span class="toc-text">C6 故障、陷阱、终止与外部中断</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#C7-%E5%A4%9A%E5%8F%91%E5%B0%84%E3%80%81SIMD%E3%80%81%E5%A4%9A%E7%BA%BF%E7%A8%8B%E3%80%81%E5%A4%9A%E6%A0%B8%E4%B8%8E%E5%85%B1%E4%BA%AB%E7%BC%93%E5%AD%98"><span class="toc-text">C7 多发射、SIMD、多线程、多核与共享缓存</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/ZYK_408/co/complete/" title="计算机组成原理笔记">计算机组成原理笔记</a><time datetime="2026-10-30T04:00:00.000Z" title="Created 2026-10-30 12:00:00">2026-10-30</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/06/%E8%8B%B1%E8%AF%AD%E9%98%85%E8%AF%BB%E5%8D%95%E8%AF%8D/" title="英语阅读单词">英语阅读单词</a><time datetime="2026-10-05T16:00:00.000Z" title="Created 2026-10-06 00:00:00">2026-10-06</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/03/10/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" title="操作系统">操作系统</a><time datetime="2026-03-09T16:00:00.000Z" title="Created 2026-03-10 00:00:00">2026-03-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/03/10/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1/" title="概率论与数理统计">概率论与数理统计</a><time datetime="2026-03-09T16:00:00.000Z" title="Created 2026-03-10 00:00:00">2026-03-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/01/10/%E9%9B%AA%E6%97%A5%E9%97%B2/" title="雪日闲">雪日闲</a><time datetime="2026-01-09T16:00:00.000Z" title="Created 2026-01-10 00:00:00">2026-01-10</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
+            <i class="fas fa-folder-open"></i>
+            <span>Categories</span>
+            
+          </div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/ZYK/"><span class="card-category-list-name">ZYK</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/english/"><span class="card-category-list-name">english</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/gossip/"><span class="card-category-list-name">gossip</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/math/"><span class="card-category-list-name">math</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/totorial/"><span class="card-category-list-name">totorial</span><span class="card-category-list-count">2</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/408/" style="font-size: 1.1em; color: #999">408</a> <a href="/tags/ZYK/" style="font-size: 1.1em; color: #999">ZYK</a> <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86/" style="font-size: 1.1em; color: #999">计算机组成原理</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline">
+      <i class="fas fa-archive"></i>
+      <span>Archives</span>
+      
+    </div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/10/">
+            <span class="card-archive-list-date">
+              十月 2026
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/03/">
+            <span class="card-archive-list-date">
+              三月 2026
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/01/">
+            <span class="card-archive-list-date">
+              一月 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2025/12/">
+            <span class="card-archive-list-date">
+              十二月 2025
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2025/06/">
+            <span class="card-archive-list-date">
+              六月 2025
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2025/04/">
+            <span class="card-archive-list-date">
+              四月 2025
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2023/01/">
+            <span class="card-archive-list-date">
+              一月 2023
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">9</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastpushdate="2026-11-01T23:17:05.402Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(https://t.alcy.cc/fj);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">©&nbsp;2025 - 2026 By lost.in</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.2"></script><script src="/js/main.js?v=5.5.2"></script><div class="js-pjax"><script>(() => {
+  const loadMathjax = () => {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: [
+            // Four font extension packages (optional)
+            //- '[tex]/bbm',
+            //- '[tex]/bboldx',
+            //- '[tex]/dsfont',
+            '[tex]/mhchem'
+          ],
+          paths: {
+            'mathjax-newcm': '[mathjax]/../@mathjax/mathjax-newcm-font',
+
+            //- // Four font extension packages (optional)
+            //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
+            //- 'mathjax-bboldx-extension': '[mathjax]/../@mathjax/mathjax-bboldx-font-extension',
+            //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
+            'mathjax-mhchem-extension': '[mathjax]/../@mathjax/mathjax-mhchem-font-extension'
+          }
+        },
+        output: {
+          font: 'mathjax-newcm',
+        },
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+          packages: {
+            '[+]': [
+              'mhchem'
+            ]
+          }
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          enableMenu: true,
+          menuOptions: {
+            settings: {
+              enrich: false  // Turn off Braille and voice narration text automatic generation
+            }
+          },
+          renderActions: {
+            findScript: [10, doc => {
+              for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+                const display = !!node.type.match(/; *mode=display/)
+                const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+                const text = document.createTextNode('')
+                node.parentNode.replaceChild(text, node)
+                math.start = {node: text, delim: '', n: 0}
+                math.end = {node: text, delim: '', n: 0}
+                doc.math.push(math)
+              }
+            }, '']
+          }
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.startup.document.state(0)
+      MathJax.texReset()
+      MathJax.typesetPromise()
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  window.pjax ? loadMathjax() : window.addEventListener('load', loadMathjax)
+})()</script></div><script async="" data-pjax="" src="/"></script></div></body></html>

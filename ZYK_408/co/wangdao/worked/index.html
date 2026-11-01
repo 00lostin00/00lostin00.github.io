@@ -6,8 +6,8 @@
 <meta property="og:description" content="本篇以你提供的《氧气408笔记·组成原理强化部分》为直接依据。下列九组题均标明讲义PDF页码，保留原题、代码或手写图；文字解答按各小问重新推导。讲义收录的王道模拟题与统考题保留原来源标注。    题目 讲义PDF页 核心问题    1 无符号加减与标志位 73—74、22 真实结果、机器位型与标志为何不同   2 向量点积与Cache冲突 108 逐次访问表；改相联度、块长与数组布局   3 四路">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://00lostin00.github.io/images/tx.jpg">
-<meta property="article:published_time" content="2026-11-01T22:47:54.562Z">
-<meta property="article:modified_time" content="2026-11-01T22:47:54.562Z">
+<meta property="article:published_time" content="2026-11-01T23:13:07.729Z">
+<meta property="article:modified_time" content="2026-11-01T23:13:07.729Z">
 <meta property="article:author" content="lost.in">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://00lostin00.github.io/images/tx.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/images/mrs.jpg"><link rel="canonical" href="https://00lostin00.github.io/ZYK_408/co/wangdao/worked/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"><link rel="preconnect" href="//busuanzi.ibruce.info"><link rel="stylesheet" href="/css/index.css?v=5.5.2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
@@ -198,7 +198,9 @@
 <td>保存位置、数组地址与返回地址</td>
 </tr>
 </tbody></table>
+<p><a href="/ZYK_408/co/problems/">按王道七章查全部代表题型</a>：本页9组讲义综合题与七章补全例题合并索引，包含方法与条件变化。</p>
 <p><a href="/ZYK_408/co/wangdao/">王道原题与教材答案</a> · <a href="/ZYK_408/co/wangdao/selected/">保留的王道选择题分析</a></p>
+<p><span id="q1"></span></p>
 <h2 id="1-无符号加减：先做机器运算，再解释结果"><a href="#1-无符号加减：先做机器运算，再解释结果" class="headerlink" title="1. 无符号加减：先做机器运算，再解释结果"></a>1. 无符号加减：先做机器运算，再解释结果</h2><p><strong>题目来源：</strong>讲义PDF第73—74页，标注“王道模拟卷二”。8位机器，x=68、y=80，分别放在A、B，问加减结果及Cout、ZF、CF，并解释最高位进位的含义。</p>
 <p><img src="/images/408-co/oxygen/p074.png" alt="氧气讲义第74页题目续页与手写加法推导"></p>
 <p><a href="/images/408-co/oxygen/p073.png">查看题干前页</a></p>
@@ -212,6 +214,7 @@
 <li>无符号数常用于地址、长度、计数和位集合。机器无符号运算按模<script type="math/tex">2^8</script>归约，不触发有符号溢出异常，并不意味着范围永不超限；需要用CF、范围检查或更宽中间量判断。</li>
 </ol>
 <p><strong>验算：</strong><script type="math/tex">F4H+50H=144H</script>，取低8位回到44H。若同样的A、B改作有符号正数，68+80超出127，OF会为1，而CF仍是0；两种标志回答的是不同问题。</p>
+<p><span id="q2"></span></p>
 <h2 id="2-向量点积：空间局部性好，为什么仍能全部缺失"><a href="#2-向量点积：空间局部性好，为什么仍能全部缺失" class="headerlink" title="2. 向量点积：空间局部性好，为什么仍能全部缺失"></a>2. 向量点积：空间局部性好，为什么仍能全部缺失</h2><p><strong>题目来源：</strong>讲义PDF第108页，标注“王道模拟卷一”。原代码循环8次，float占4B，sum和i放在寄存器；x从40H开始，y紧随x。按每轮先x[i]、再y[i]模拟，Cache初始为空。</p>
 <p><img src="/images/408-co/oxygen/p108.png" alt="氧气讲义第108页点积代码与四个小问"></p>
 <h3 id="第一步：把C代码展开成地址序列"><a href="#第一步：把C代码展开成地址序列" class="headerlink" title="第一步：把C代码展开成地址序列"></a>第一步：把C代码展开成地址序列</h3><p>x[i]地址为<script type="math/tex">40H+4i</script>，x[8]共32B，所以y起址60H，y[i]地址为<script type="math/tex">60H+4i</script>。一共16次数据读取；sum和i没有额外内存访问。每个数组元素只读一次，元素层面的时间局部性弱，顺序读相邻元素体现空间局部性。</p>
@@ -331,6 +334,7 @@
 <p>命中8/16=50%。访问后面的新块时虽然仍要LRU替换，但被换出的旧块此后不再需要。</p>
 <h3 id="第四步：原直接映射条件下，仅把x定义为float-12"><a href="#第四步：原直接映射条件下，仅把x定义为float-12" class="headerlink" title="第四步：原直接映射条件下，仅把x定义为float[12]"></a>第四步：原直接映射条件下，仅把x定义为float[12]</h3><p>循环边界仍为i&lt;8，x占用的存储区却增至48B，所以y起址变为70H。此时前4轮读x块4（行0）与y块7（行1），后4轮读x块5（行1）与y块8（行0）。每个阶段两数组不冲突，各块首次缺失，其后三次命中。共4次缺失、12次命中，命中率75%。</p>
 <p><strong>验算与思考：</strong>改数组声明影响了y的地址，并未把循环变为12次。这一问考的是布局变化，而不是单纯增加数据量。</p>
+<p><span id="q3"></span></p>
 <h2 id="3-四路Cache：比容量只多四个块，不等于只缺失四次"><a href="#3-四路Cache：比容量只多四个块，不等于只缺失四次" class="headerlink" title="3. 四路Cache：比容量只多四个块，不等于只缺失四次"></a>3. 四路Cache：比容量只多四个块，不等于只缺失四次</h2><p><strong>题目来源：</strong>讲义PDF第109页，标注“王道模拟卷三”。64KiB字节地址空间，4KiB数据Cache，64B块，4路组相联、LRU、写回。顺序读地址0—4344，重复16遍；Cache20ns，主存200ns。</p>
 <p><img src="/images/408-co/oxygen/p109.png" alt="氧气讲义第109页完整题干"></p>
 <h3 id="地址字段与总容量"><a href="#地址字段与总容量" class="headerlink" title="地址字段与总容量"></a>地址字段与总容量</h3><p>地址16位；Cache共4096/64=64行，分16组。偏移6位、组号4位、Tag6位，依次为[5:0]、[9:6]、[15:10]。</p>
@@ -341,6 +345,7 @@
 <p>串行先查Cache、缺失再访主存的模型下：</p>
 <p><script type="math/tex; mode=display">T_{avg}=20+\frac{368}{69520}\times200\approx21.059\text{ ns}</script></p>
 <p>全程只读，没有把数据写脏，不额外产生脏块回写。若题目把200ns定义为“包含Cache查询的缺失总时间”，应改为命中、缺失分支加权；不能混用时间口径。</p>
+<p><span id="q4"></span></p>
 <h2 id="4-2013统考：把突发总线事务画成三个阶段"><a href="#4-2013统考：把突发总线事务画成三个阶段" class="headerlink" title="4. 2013统考：把突发总线事务画成三个阶段"></a>4. 2013统考：把突发总线事务画成三个阶段</h2><p><strong>题目来源：</strong>讲义PDF第114—115页。CPU800MHz、命中CPI4，32B块；8体交叉，每体32bit，存储周期40ns；总线32bit、200MHz，突发32B。</p>
 <p><img src="/images/408-co/oxygen/p114.png" alt="氧气讲义第114页统考题"></p>
 <p><a href="/images/408-co/oxygen/p115.png">第4小问原图</a></p>
@@ -356,6 +361,7 @@
 </ol>
 <p><strong>为什么不能再算取指缺失：</strong>“平均每条指令1.2次访存”已经给出本题的总访存率；再额外加100次取指会重复计算。题设忽略替换等开销，也没有未命中与CPU计算重叠的条件。</p>
 <p><strong>验算：</strong>总线的有效事务带宽32B/85ns≈376.47MB/s，小于800MB/s峰值；因为85ns包含寻址和等待，二者不能互相替代。</p>
+<p><span id="q5"></span></p>
 <h2 id="5-2020统考：写数组时，缺失次数为何仍是64"><a href="#5-2020统考：写数组时，缺失次数为何仍是64" class="headerlink" title="5. 2020统考：写数组时，缺失次数为何仍是64"></a>5. 2020统考：写数组时，缺失次数为何仍是64</h2><p><strong>题目来源：</strong>讲义PDF第115—116页。32位地址，32KiB数据区，64B块，8路、LRU、直写。循环<code>s[k]=2*s[k]</code>，k=0—1023，int为4B，起址008000C0H。</p>
 <p><img src="/images/408-co/oxygen/p115.png" alt="氧气讲义第115页2020题干与代码"></p>
 <p><img src="/images/408-co/oxygen/p116.png" alt="氧气讲义第116页后续小问"></p>
@@ -364,6 +370,7 @@
 <p>于是数组读取缺失64次，写入没有额外缺失。直写会产生向下层的写流量，写流量不等于Cache缺失次数。数据块总量只有4KiB，也不产生本例的容量替换。</p>
 <h3 id="指令地址00010003H怎样查Cache"><a href="#指令地址00010003H怎样查Cache" class="headerlink" title="指令地址00010003H怎样查Cache"></a>指令地址00010003H怎样查Cache</h3><p>把地址按20/6/6拆分：Tag=10H，组号0，块内偏移3。并行比较第0组8行的有效位与Tag。初始空，全部无效，发生缺失；从主存调入00010000H—0001003FH的64B块，填入一条空行，置有效位、写Tag并更新替换状态，然后从偏移3处取所需内容。</p>
 <p>这一问说“读取主存单元”，并未要求在地址3处开始一条对齐的32位指令；不要自行补出跨块读取条件。</p>
+<p><span id="q6"></span></p>
 <h2 id="6-取指数据通路：为什么图中PC加1，而指令地址加4"><a href="#6-取指数据通路：为什么图中PC加1，而指令地址加4" class="headerlink" title="6. 取指数据通路：为什么图中PC加1，而指令地址加4"></a>6. 取指数据通路：为什么图中PC加1，而指令地址加4</h2><p><strong>题目来源：</strong>讲义PDF第144—146页，标注“王道模拟卷一”。图中的PC只保存地址高30位，所有指令均为4B且对齐。</p>
 <p><img src="/images/408-co/oxygen/p145.png" alt="氧气讲义第145页取指电路原图，含两个MUX与SignExt"></p>
 <p><a href="/images/408-co/oxygen/p144.png">题干前页</a> · <a href="/images/408-co/oxygen/p146.png">小问续页</a></p>
@@ -420,6 +427,7 @@
 <li>SignExt将16位有符号位移扩至30位，复制符号位以保留负位移。字节语义的位移还相当于左移2位；图已省去低2位，不能在30位路径里再乘4。</li>
 </ul>
 <p><strong>边界要按图：</strong>这里拼接的是题图给出的“当前PC高4位”。某些MIPS规范使用PC+4高4位；跨越256MiB边界时二者可能不同，不能用熟悉的规则改掉题图。</p>
+<p><span id="q7"></span></p>
 <h2 id="7-MIPS装载地址：为什么有时高16位要加1"><a href="#7-MIPS装载地址：为什么有时高16位要加1" class="headerlink" title="7. MIPS装载地址：为什么有时高16位要加1"></a>7. MIPS装载地址：为什么有时高16位要加1</h2><p><strong>题目来源：</strong>讲义PDF第188—189页。比较<code>lui+ori+lw</code>与<code>lui+lw</code>两种装载32位地址A的方法。</p>
 <p><img src="/images/408-co/oxygen/p189.png" alt="氧气讲义第189页指令与完整问题"></p>
 <p>立即数字段16位，不能将任意32位地址完整放入一个16位字段。第一种方法先把A_upper放在高16位，即在其低位补16个0；ori对A_lower做零扩展，即在高位补16个0，然后按位或，得到完整A。①填“低位”，②填“高位”，③填“或”。</p>
@@ -445,6 +453,7 @@
 </tbody></table>
 <p>原因是<script type="math/tex">((U+1)\ll16)+(L-65536)=(U\ll16)+L</script>，多加的一个65536恰好抵消符号扩展的负差。</p>
 <p><strong>带数验算：</strong>A=1234FEDCH，若直接用U=1234H，lw的FEDCH被解释为−124H，结果是1233FEDCH，少了10000H。改用1235H则得到1234FEDCH。低半字最高位为0时无须补偿；用ori构造时也无须补偿。</p>
+<p><span id="q8"></span></p>
 <h2 id="8-2024统考：数组、字节序、页号与机器编码一起算"><a href="#8-2024统考：数组、字节序、页号与机器编码一起算" class="headerlink" title="8. 2024统考：数组、字节序、页号与机器编码一起算"></a>8. 2024统考：数组、字节序、页号与机器编码一起算</h2><p><strong>题目来源：</strong>讲义PDF第198—200页。以下两页保留了题图的指令格式、完整指令序列及内存字节表。</p>
 <p><img src="/images/408-co/oxygen/p199.png" alt="氧气讲义第199页指令格式和四条指令"></p>
 <p><img src="/images/408-co/oxygen/p200.png" alt="氧气讲义第200页内存字节表和编码小问"></p>
@@ -485,6 +494,7 @@
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">0000000 00010 00010 010 00100 0010011</span><br><span class="line">机器码：00212213H</span><br></pre></td></tr></tbody></table></figure>
 
 <p>这里必须采用题图给出的funct3=010，不套其他指令集手册里的同名助记符编码。若a改为short，元素2B，地址缩放指令改为<code>slli r4,r2,1</code>；若重写整个读取过程，还要使用相应的半字读取与扩展方式，不能仍无条件用lw读4B。</p>
+<p><span id="q9"></span></p>
 <h2 id="9-从讲义的栈帧图读出保存位置"><a href="#9-从讲义的栈帧图读出保存位置" class="headerlink" title="9. 从讲义的栈帧图读出保存位置"></a>9. 从讲义的栈帧图读出保存位置</h2><p><strong>图源：</strong>讲义PDF第188页上半部手写图及set_array代码。图中函数分配52B栈帧，包含10个int的数组和三个被保存寄存器。</p>
 <p><img src="/images/408-co/oxygen/p188.png" alt="氧气讲义第188页MIPS栈帧、保存恢复与过程调用手写图"></p>
 <p>设进入函数前SP=S。<code>addi sp,sp,-52</code>后新栈顶S−52。图中保存ra、fp、s1的偏移分别48、44、40，因此实际地址如下：</p>
@@ -527,7 +537,7 @@
           </div>
           <ul class="card-category-list" id="aside-cat-list">
             <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/ZYK/"><span class="card-category-list-name">ZYK</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/english/"><span class="card-category-list-name">english</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/gossip/"><span class="card-category-list-name">gossip</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/math/"><span class="card-category-list-name">math</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/totorial/"><span class="card-category-list-name">totorial</span><span class="card-category-list-count">2</span></a></li>
-          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/408/" style="font-size: 1.1em; color: #999">408</a> <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86/" style="font-size: 1.1em; color: #999">计算机组成原理</a> <a href="/tags/ZYK/" style="font-size: 1.1em; color: #999">ZYK</a></div></div><div class="card-widget card-archives">
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/408/" style="font-size: 1.1em; color: #999">408</a> <a href="/tags/ZYK/" style="font-size: 1.1em; color: #999">ZYK</a> <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86/" style="font-size: 1.1em; color: #999">计算机组成原理</a></div></div><div class="card-widget card-archives">
     <div class="item-headline">
       <i class="fas fa-archive"></i>
       <span>Archives</span>
@@ -600,7 +610,7 @@
         </li>
       
     </ul>
-  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">9</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastpushdate="2026-11-01T22:48:49.654Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(https://t.alcy.cc/fj);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">©&nbsp;2025 - 2026 By lost.in</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.2"></script><script src="/js/main.js?v=5.5.2"></script><div class="js-pjax"><script>(() => {
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">9</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastpushdate="2026-11-01T23:17:05.402Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(https://t.alcy.cc/fj);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">©&nbsp;2025 - 2026 By lost.in</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.2"></script><script src="/js/main.js?v=5.5.2"></script><div class="js-pjax"><script>(() => {
   const loadMathjax = () => {
     if (!window.MathJax) {
       window.MathJax = {

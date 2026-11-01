@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="zh-cn" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>题型补全二：编码、运算电路与浮点边界 | lost.in</title><meta name="author" content="lost.in"><meta name="copyright" content="lost.in"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="对应王道§2.1—2.3。先固定字长、类型与舍入规则，再求位型。下列“补充变式”是按讲义知识点构造的例题，不冒充讲义原题。  D1 截断、符号扩展与整数提升讲义原题：PDF第47页2024题，int i=32777; short si=i; int j=si;。采用该题16位short、32位int、补码及低位截断模型，求j。  解题过程：32777=0x00008009；截低16位得0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="题型补全二：编码、运算电路与浮点边界">
+<meta property="og:url" content="https://00lostin00.github.io/ZYK_408/co/problems/data/index.html">
+<meta property="og:site_name" content="lost.in">
+<meta property="og:description" content="对应王道§2.1—2.3。先固定字长、类型与舍入规则，再求位型。下列“补充变式”是按讲义知识点构造的例题，不冒充讲义原题。  D1 截断、符号扩展与整数提升讲义原题：PDF第47页2024题，int i=32777; short si=i; int j=si;。采用该题16位short、32位int、补码及低位截断模型，求j。  解题过程：32777=0x00008009；截低16位得0">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://00lostin00.github.io/images/tx.jpg">
+<meta property="article:published_time" content="2026-11-01T23:15:25.642Z">
+<meta property="article:modified_time" content="2026-11-01T23:15:25.642Z">
+<meta property="article:author" content="lost.in">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://00lostin00.github.io/images/tx.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/images/mrs.jpg"><link rel="canonical" href="https://00lostin00.github.io/ZYK_408/co/problems/data/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"><link rel="preconnect" href="//busuanzi.ibruce.info"><link rel="stylesheet" href="/css/index.css?v=5.5.2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.12.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '题型补全二：编码、运算电路与浮点边界',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'page'
+}</script><link rel="stylesheet" href="/css/transpancy.css"><link rel="stylesheet" href="/co-notes.css"><meta name="generator" content="Hexo 8.1.1"></head><body><div id="web_bg" style="background-image: url(https://t.alcy.cc/fj);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/images/tx.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">9</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">5</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="https://00lostin00.github.io/"><i class="fa-fw fas fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/gossip/"><i class="fa-fw fas fa-gamepad"></i><span> 闲话</span></a></div><div class="menus_item"><a class="site-page" href="/algo/"><i class="fa-fw fas fa-book-open"></i><span> 算法档案</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-fish"></i><span> 考研</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/ZYK/"><i class="fa-fw fas fa-gamepad"></i><span> 专业课</span></a></li><li><a class="site-page child" href="/ZYK_408/co/"><i class="fa-fw fas fa-microchip"></i><span> 计算机组成原理</span></a></li><li><a class="site-page child" href="/categories/math/"><i class="fa-fw fas fa-tools"></i><span> 数学</span></a></li><li><a class="site-page child" href="/categories/english/"><i class="fa-fw fas fa-anchor"></i><span> 英语</span></a></li><li><a class="site-page child" href="/Politics/"><i class="fa-fw fas fa-gamepad"></i><span> 政治</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background-image: url(https://t.alcy.cc/fj);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">lost.in</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="https://00lostin00.github.io/"><i class="fa-fw fas fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/gossip/"><i class="fa-fw fas fa-gamepad"></i><span> 闲话</span></a></div><div class="menus_item"><a class="site-page" href="/algo/"><i class="fa-fw fas fa-book-open"></i><span> 算法档案</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-fish"></i><span> 考研</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/ZYK/"><i class="fa-fw fas fa-gamepad"></i><span> 专业课</span></a></li><li><a class="site-page child" href="/ZYK_408/co/"><i class="fa-fw fas fa-microchip"></i><span> 计算机组成原理</span></a></li><li><a class="site-page child" href="/categories/math/"><i class="fa-fw fas fa-tools"></i><span> 数学</span></a></li><li><a class="site-page child" href="/categories/english/"><i class="fa-fw fas fa-anchor"></i><span> 英语</span></a></li><li><a class="site-page child" href="/Politics/"><i class="fa-fw fas fa-gamepad"></i><span> 政治</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title">题型补全二：编码、运算电路与浮点边界</h1></div></header><main class="layout" id="content-inner"><div id="page"><div class="top-img" style="background-image: url(https://t.alcy.cc/fj);"></div><div class="container" id="article-container"><div class="co-notes-content"><p>对应王道§2.1—2.3。先固定字长、类型与舍入规则，再求位型。下列“补充变式”是按讲义知识点构造的例题，不冒充讲义原题。</p>
+<p><span id="d1"></span></p>
+<h2 id="D1-截断、符号扩展与整数提升"><a href="#D1-截断、符号扩展与整数提升" class="headerlink" title="D1 截断、符号扩展与整数提升"></a>D1 截断、符号扩展与整数提升</h2><p><strong>讲义原题：</strong>PDF第47页2024题，<code>int i=32777; short si=i; int j=si;</code>。采用该题16位short、32位int、补码及低位截断模型，求j。</p>
+<p><img src="/images/408-co/oxygen/p047.png" alt="氧气讲义第47页：截断后再扩展"></p>
+<p><strong>解题过程：</strong>32777=0x00008009；截低16位得0x8009，此时short按补码解释为32777−65536=−32759；再扩成int复制符号位，得0xFFFF8009，所以j=−32759，选B。先截断再扩展不能恢复原数值。</p>
+<p><strong>变式一：</strong>讲义第49页2025题，<code>short si=-32767; unsigned int ui=si;</code>。转成32位unsigned按模<script type="math/tex">2^{32}</script>取值，ui=<script type="math/tex">2^{32}-32767=4294934529</script>，机器数0xFFFF8001。不能先把si读成16位无符号32769再零扩展。</p>
+<p><strong>变式二：</strong>32位int下，<code>unsigned short u=65535; int a=-1;</code>，表达式<code>u+a</code>中u先提升到int，因为int可表示全部unsigned short值，所以结果65534。<code>a &lt; 1u</code>则将a转成unsigned int，为4294967295，比较为假。先做整数提升，再做通常算术转换。</p>
+<p><strong>验算与边界：</strong>扩展后最高位的位权是否仍保持真值；溢出的有符号C算术不能擅自当模运算。原题所用窄化结果按其机器约定处理，不把这种结果推广为所有C实现的保证。</p>
+<p><strong>编码变式：</strong>−11的8位原码10001011、反码11110100、补码11110101；采用偏置128的移码为01110101。原/反码有正负两个零，补码零唯一；移码具体偏置由题设决定，IEEE阶码偏置127不能套成128。定点小数补码1.101的真值为<script type="math/tex">-1+1/2+1/8=-3/8</script>，不能按整数1101解释成−3。十进制59的普通二进制111011与8421BCD的0101 1001不同；ASCII字符’0’为30H，而整数0为00H。</p>
+<p><span id="d2"></span></p>
+<h2 id="D2-标志位比较、算术移位与超前进位"><a href="#D2-标志位比较、算术移位与超前进位" class="headerlink" title="D2 标志位比较、算术移位与超前进位"></a>D2 标志位比较、算术移位与超前进位</h2><p><strong>题目（补充变式）：</strong>8位减法A−B，A=80H，B=01H；CF定义为借位。求结果及CF、OF、SF、ZF，分别比较有符号和无符号大小。再求补码−5算术右移1位。最后展开二位超前进位式。</p>
+<p><strong>解题过程：</strong>硬件做80H+FEH+1=17FH，低8位7FH。最高进位1表示没有借位，故CF=0；有符号−128−1越界，OF=1；SF=0、ZF=0。无符号128&gt;1，依据CF=0且ZF=0判断；有符号−128&lt;1，依据<script type="math/tex">SF\oplus OF=1</script>判断，不能只看结果符号。</p>
+<p>−5的8位补码为FBH；算术右移复制最高位，得FDH即−3，逻辑右移则7DH即125。算术右移对应向负无穷取整，而C整数−5/2向零截断得−2。</p>
+<p>取<script type="math/tex">P_i=A_i\oplus B_i</script>、<script type="math/tex">G_i=A_iB_i</script>，逻辑加号表示或：<script type="math/tex">C_1=G_0+P_0C_0</script>；代入得<script type="math/tex">C_2=G_1+P_1G_0+P_1P_0C_0</script>。超前进位并行计算展开式，改变延迟，不能改变算术结果。若题设P定义为或，沿该定义展开，不混用符号。</p>
+<p><strong>验算：</strong>无符号127+1=128，补码−128−1数学值为−129，分别核对CF与OF。本题CF=0、OF=1正说明二者不能互相替代。</p>
+<p><span id="d3"></span></p>
+<h2 id="D3-乘法器控制、完整积与截断溢出"><a href="#D3-乘法器控制、完整积与截断溢出" class="headerlink" title="D3 乘法器控制、完整积与截断溢出"></a>D3 乘法器控制、完整积与截断溢出</h2><p><strong>讲义原题：</strong>PDF第79—80页2020统考题：没有乘法指令能否实现乘法？控制逻辑负责什么？软件、ALU加移位硬件、阵列乘法器如何比较？32位<script type="math/tex">x=2^{31}-1,y=2</script>的64位积和截断溢出如何判断？</p>
+<p><img src="/images/408-co/oxygen/p080.png" alt="氧气讲义第80页：乘法实现与溢出小问"></p>
+<p><a href="/images/408-co/oxygen/p079.png">查看题干前页</a></p>
+<p><strong>怎样想：</strong>把乘数展开为各位乘<script type="math/tex">2^i</script>之和，每个为1的位贡献一个移位后的被乘数；硬件控制器替软件循环产生加减、移位、装入和计数控制。</p>
+<ol>
+<li>没有乘法指令仍能由加、移位、分支组成程序完成。补码可用符号处理或Booth等算法，不能说“ALU没有乘法就不可能算乘法”。</li>
+<li>控制逻辑检查乘数位或相邻位，选择加减/保持，发出寄存器写入与移位信号，记录迭代次数并判断结束。</li>
+<li>按本题比较的常规实现，软件循环需反复取指、译码和控制，通常最慢；阵列乘法器并行形成/归并部分积，通常最快；迭代乘法硬件居中。不是脱离频率与具体设计的普遍速度定理。</li>
+<li>两个输入都是正数，带符号和无符号64位积均为00000000FFFFFFFEH。低32位FFFFFFFEH按unsigned是4294967294，可表示；按int是−2，数学积2147483647×2无法用32位int表示。</li>
+<li>无符号截断检查被丢高32位是否全0；有符号截断检查高32位是否全部等于低32位的符号位。本例高半0、所留符号位1，因此有符号溢出。</li>
+</ol>
+<p><strong>逐轮运算：</strong><a href="/ZYK_408/co/topics/data/">3×5的四轮无符号乘法与−3×6的Booth状态表</a>。改变乘数后要重新更新A、Q及附加位；最小负数的相反数需加宽，不机械套窄位表。</p>
+<p><span id="d4"></span></p>
+<h2 id="D4-除法逐轮、余数恢复与异常"><a href="#D4-除法逐轮、余数恢复与异常" class="headerlink" title="D4 除法逐轮、余数恢复与异常"></a>D4 除法逐轮、余数恢复与异常</h2><p><strong>题目（补充变式）：</strong>以4位无符号被除数13、除数3，按恢复余数法求商余数；余数寄存器A用5位，Q用4位。再判断32位补码除法的两类异常。</p>
+<p><strong>怎样想：</strong>每轮先将A、Q整体左移，再试减；失败恢复A且商位0，成功保留且商位1。移位后的低位留给新商位。</p>
+<table>
+<thead>
+<tr>
+<th>轮</th>
+<th>左移后A / Q</th>
+<th>A−3</th>
+<th>本轮结束A / Q</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>初始</td>
+<td>00000 / 1101</td>
+<td>—</td>
+<td>00000 / 1101</td>
+</tr>
+<tr>
+<td>1</td>
+<td>00001 / 1010</td>
+<td>−2，恢复</td>
+<td>00001 / 1010</td>
+</tr>
+<tr>
+<td>2</td>
+<td>00011 / 0100</td>
+<td>0，商位置1</td>
+<td>00000 / 0101</td>
+</tr>
+<tr>
+<td>3</td>
+<td>00000 / 1010</td>
+<td>−3，恢复</td>
+<td>00000 / 1010</td>
+</tr>
+<tr>
+<td>4</td>
+<td>00001 / 0100</td>
+<td>−2，恢复</td>
+<td>00001 / 0100</td>
+</tr>
+</tbody></table>
+<p>商4余1；检验<script type="math/tex">13=3\times4+1</script>且<script type="math/tex">0\le1<3</script>。不恢复余数法使用带符号部分余数，依上轮符号选择下一轮加/减，最后可能需恢复；<a href="/ZYK_408/co/topics/c-types/">另一套完整状态表见此</a>，不能只把本表改名。</p>
+<p>有符号且向零截断时−13÷3得商−4余−1，检验−13=3×(−4)+(−1)。余数不是一律为正。</p>
+<p>32位除零异常：除数00000000H，被除数任意。商溢出典型边界：80000000H除以FFFFFFFFH，即<script type="math/tex">-2^{31}/(-1)=2^{31}</script>，超出最大正数。除法器初值若输入为符号扩展的64位被除数87654321H，则高半FFFFFFFFH、低半87654321H；正除数255为000000FFH。异常处理不是继续把截断结果当合法商。</p>
+<p><span id="d5"></span></p>
+<h2 id="D5-IEEE-754编码、解码与特殊值"><a href="#D5-IEEE-754编码、解码与特殊值" class="headerlink" title="D5 IEEE 754编码、解码与特殊值"></a>D5 IEEE 754编码、解码与特殊值</h2><p><strong>讲义原题：</strong>PDF第60页2022题编码−0.4375；同页2023题解码80200000H。以binary32的1/8/23位格式为准。</p>
+<p><img src="/images/408-co/oxygen/p060.png" alt="氧气讲义第60页：规格化与非规格化数原题"></p>
+<p>−0.4375=<script type="math/tex">-0.0111_2=-1.11_2\times2^{-2}</script>。S=1，E=−2+127=125=01111101B；F存11后补21个0。拼成1|01111101|11000000000000000000000，得BEE00000H，选A。</p>
+<p>80200000H中S=1、E=0、F=200000H=<script type="math/tex">2^{21}</script>。E=0不能补隐藏1，数值为<script type="math/tex">-0.25\times2^{-126}=-2^{-128}</script>，选A。若误用<script type="math/tex">1.F</script>和E−127，会同时错在隐藏位与阶码。</p>
+<p><strong>分类变式：</strong>E=0且F=0为带符号零；E=0且F非0为非规格化数；1≤E≤254为规格化数；E=255且F=0为无穷；E=255且F非0为NaN。最小正非规格化数为<script type="math/tex">2^{-149}</script>，最小正规格化数为<script type="math/tex">2^{-126}</script>，最大有限值<script type="math/tex">(2-2^{-23})2^{127}</script>。</p>
+<p><strong>验算：</strong>BEE00000H按<script type="math/tex">-(1+0.75)2^{-2}</script>解回−0.4375；不能把最大的有限指数取到255，因为该编码保留给特殊值。</p>
+<p><span id="d6"></span></p>
+<h2 id="D6-对阶、舍入、抵消与转换精度"><a href="#D6-对阶、舍入、抵消与转换精度" class="headerlink" title="D6 对阶、舍入、抵消与转换精度"></a>D6 对阶、舍入、抵消与转换精度</h2><p><strong>题目（补充变式）：</strong>有效数保留4位含隐藏1、最近偶数舍入、阶码范围足够。计算<script type="math/tex">1.011\times2^0+1.000\times2^{-4}</script>；再说明binary32能否精确存<script type="math/tex">2^{24}+1</script>、能否精确存0.1。</p>
+<p><strong>过程：</strong>小数对阶为0.0001，和为1.0111，恰在1.011与1.100中间。保留末位L=1，G=1、其余丢弃位均0，最近偶数选择1.100。若大数换为1.010，同样的半间隔选择1.010。进位规则是<script type="math/tex">G\land(R\lor S\lor L)</script>，舍入后必要时再规格化。</p>
+<p>binary32有效精度24位，在<script type="math/tex">[2^{24},2^{25})</script>内间距为2，<script type="math/tex">2^{24}+1</script>居中，最近偶数舍入成<script type="math/tex">2^{24}</script>。0.1的最简分母含因子5，二进制不能有限表示，因此不能精确存；1.25=1.01B可以。</p>
+<p><strong>条件变化：</strong>若执行<script type="math/tex">(x+y)-x</script>，中间加法发生舍入便不保证等于y；相近数相减可能要多次左规，暴露之前的有效数字误差。浮点乘法先做有效数相乘、指数相加减偏置，再规格化与舍入，不先对阶。int32转binary64可精确，int32转binary32可能舍入；float转整数须先检查有限且在目标范围内，不能给越界转换虚构回绕值。</p>
+<p><strong>验算：</strong>编码后反解，舍入结果与精确结果相距不超过半个相邻间距（最近舍入、无溢出情况下）。上溢检查在规格化与舍入之后；非规格化数不能用普通隐藏1公式。</p>
+<p><span id="d7"></span></p>
+<h2 id="D7-大小端、结构体对齐与多字节地址"><a href="#D7-大小端、结构体对齐与多字节地址" class="headerlink" title="D7 大小端、结构体对齐与多字节地址"></a>D7 大小端、结构体对齐与多字节地址</h2><p><strong>题目（补充变式）：</strong>char/short/int分别1/2/4B，自然对齐，结构体整体按最严成员4B对齐：<code>struct T { char c; int x; short y; };</code>。数组T起址1000H，求T[1].x地址；若值12345678H，小端时56H在哪？</p>
+<p><strong>过程：</strong>c偏移0占1B，补3B；x偏移4占4B；y偏移8占2B，尾补2B。sizeof(T)=12，不是7。T[1]起址100CH，x位于1010H；小端地址1010—1013依次78、56、34、12，所以56H在1011H。</p>
+<p><strong>条件变化：</strong>大端依次12、34、56、78，56H在1012H。若显式packed，布局须按题设重算；不能继续沿用12B。字段地址若跨Cache块或页，一次语言级读写可能包含多次底层传送，地址端序与块内偏移是不同问题。</p>
+<p><strong>验算：</strong>每个成员起点满足自身对齐，整个sizeof是结构体对齐的整数倍；连续数组元素无须另外补一个未计入sizeof的空隙。</p>
+<p><span id="d8"></span></p>
+<h2 id="D8-校验码：奇偶、海明与CRC（补充查漏）"><a href="#D8-校验码：奇偶、海明与CRC（补充查漏）" class="headerlink" title="D8 校验码：奇偶、海明与CRC（补充查漏）"></a>D8 校验码：奇偶、海明与CRC（补充查漏）</h2><p>这组作为教材外延与旧题查漏，不以它代替当前王道核心章节。</p>
+<p><strong>题目（补充变式）：</strong>数据1011，构造偶校验海明(7,4)，校验位放1、2、4号，按位置1至7从左到右书写；再以生成多项式1011做数据1101的CRC。</p>
+<p>海明：位置3、5、6、7填1、0、1、1。p1校验1、3、5、7，故p1=0；p2校验2、3、6、7，p2=1；p4校验4、5、6、7，p4=0；编码0110011。若第6位翻转，三个检查结果按<script type="math/tex">(s_4s_2s_1)</script>得到110B=6，翻回第6位。校验位数满足<script type="math/tex">2^r\ge k+r+1</script>，k=4最少r=3。</p>
+<p><strong>能力边界：</strong>最小距离3的基本海明码用于纠1位；不能同时保证纠1位并可靠识别所有双位错，双错综合征可能像单错。加总奇偶形成扩展海明码可实现常说的SECDED。单个奇偶位能检奇数位错，不能定位，也不能检出所有偶数位错。</p>
+<p>CRC采用异或长除，不借位：1101000÷1011，先异或1011000得0110000；再异或0101100得0011100；再异或0010110得0001010；最后异或0001011得0000001。余数001，码字1101001。用1011再除码字余数0。余数必须保留生成多项式次数3对应的3位，不能省成一个字符后改变码长。</p>
+<nav class="co-notes-nav" aria-label="计组笔记导航"><a href="/ZYK_408/co/">章节目录</a><a href="/ZYK_408/co/wangdao/">王道习题</a><a href="/ZYK_408/co/complete/">完整学习版</a></nav></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/images/tx.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"></div><div class="author-info-name">lost.in</div><div class="author-info-description">仔细看清楚，他年去旅行</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">9</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">5</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/00lostin00"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><!-- 对 Codeforces 做特殊处理，其他的还是用 Font Awesome--><a class="social-icon" href="https://github.com/00lostin00" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><!-- 对 Codeforces 做特殊处理，其他的还是用 Font Awesome--><a class="social-icon" href="https://space.bilibili.com/487246708" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #00A1D6;"></i></a><!-- 对 Codeforces 做特殊处理，其他的还是用 Font Awesome--><a class="social-icon" href="https://www.zhihu.com/people/lou-kong-83-23" target="_blank" title="Zhihu"><i class="fab fa-zhihu" style="color: #0084ff;"></i></a><!-- 对 Codeforces 做特殊处理，其他的还是用 Font Awesome--><a class="social-icon" href="https://codeforces.com/profile/lost.in" target="_blank" title="Codeforces"><img class="cf-icon" src="/images/cflogo.svg" alt="Codeforces" style="width: 25px; height: 20px;"></a><!-- 对 Codeforces 做特殊处理，其他的还是用 Font Awesome--><a class="social-icon" href="mailto:1409423207@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#D1-%E6%88%AA%E6%96%AD%E3%80%81%E7%AC%A6%E5%8F%B7%E6%89%A9%E5%B1%95%E4%B8%8E%E6%95%B4%E6%95%B0%E6%8F%90%E5%8D%87"><span class="toc-text">D1 截断、符号扩展与整数提升</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#D2-%E6%A0%87%E5%BF%97%E4%BD%8D%E6%AF%94%E8%BE%83%E3%80%81%E7%AE%97%E6%9C%AF%E7%A7%BB%E4%BD%8D%E4%B8%8E%E8%B6%85%E5%89%8D%E8%BF%9B%E4%BD%8D"><span class="toc-text">D2 标志位比较、算术移位与超前进位</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#D3-%E4%B9%98%E6%B3%95%E5%99%A8%E6%8E%A7%E5%88%B6%E3%80%81%E5%AE%8C%E6%95%B4%E7%A7%AF%E4%B8%8E%E6%88%AA%E6%96%AD%E6%BA%A2%E5%87%BA"><span class="toc-text">D3 乘法器控制、完整积与截断溢出</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#D4-%E9%99%A4%E6%B3%95%E9%80%90%E8%BD%AE%E3%80%81%E4%BD%99%E6%95%B0%E6%81%A2%E5%A4%8D%E4%B8%8E%E5%BC%82%E5%B8%B8"><span class="toc-text">D4 除法逐轮、余数恢复与异常</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#D5-IEEE-754%E7%BC%96%E7%A0%81%E3%80%81%E8%A7%A3%E7%A0%81%E4%B8%8E%E7%89%B9%E6%AE%8A%E5%80%BC"><span class="toc-text">D5 IEEE 754编码、解码与特殊值</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#D6-%E5%AF%B9%E9%98%B6%E3%80%81%E8%88%8D%E5%85%A5%E3%80%81%E6%8A%B5%E6%B6%88%E4%B8%8E%E8%BD%AC%E6%8D%A2%E7%B2%BE%E5%BA%A6"><span class="toc-text">D6 对阶、舍入、抵消与转换精度</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#D7-%E5%A4%A7%E5%B0%8F%E7%AB%AF%E3%80%81%E7%BB%93%E6%9E%84%E4%BD%93%E5%AF%B9%E9%BD%90%E4%B8%8E%E5%A4%9A%E5%AD%97%E8%8A%82%E5%9C%B0%E5%9D%80"><span class="toc-text">D7 大小端、结构体对齐与多字节地址</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#D8-%E6%A0%A1%E9%AA%8C%E7%A0%81%EF%BC%9A%E5%A5%87%E5%81%B6%E3%80%81%E6%B5%B7%E6%98%8E%E4%B8%8ECRC%EF%BC%88%E8%A1%A5%E5%85%85%E6%9F%A5%E6%BC%8F%EF%BC%89"><span class="toc-text">D8 校验码：奇偶、海明与CRC（补充查漏）</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/ZYK_408/co/complete/" title="计算机组成原理笔记">计算机组成原理笔记</a><time datetime="2026-10-30T04:00:00.000Z" title="Created 2026-10-30 12:00:00">2026-10-30</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/06/%E8%8B%B1%E8%AF%AD%E9%98%85%E8%AF%BB%E5%8D%95%E8%AF%8D/" title="英语阅读单词">英语阅读单词</a><time datetime="2026-10-05T16:00:00.000Z" title="Created 2026-10-06 00:00:00">2026-10-06</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/03/10/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" title="操作系统">操作系统</a><time datetime="2026-03-09T16:00:00.000Z" title="Created 2026-03-10 00:00:00">2026-03-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/03/10/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1/" title="概率论与数理统计">概率论与数理统计</a><time datetime="2026-03-09T16:00:00.000Z" title="Created 2026-03-10 00:00:00">2026-03-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/01/10/%E9%9B%AA%E6%97%A5%E9%97%B2/" title="雪日闲">雪日闲</a><time datetime="2026-01-09T16:00:00.000Z" title="Created 2026-01-10 00:00:00">2026-01-10</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
+            <i class="fas fa-folder-open"></i>
+            <span>Categories</span>
+            
+          </div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/ZYK/"><span class="card-category-list-name">ZYK</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/english/"><span class="card-category-list-name">english</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/gossip/"><span class="card-category-list-name">gossip</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/math/"><span class="card-category-list-name">math</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/totorial/"><span class="card-category-list-name">totorial</span><span class="card-category-list-count">2</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/408/" style="font-size: 1.1em; color: #999">408</a> <a href="/tags/ZYK/" style="font-size: 1.1em; color: #999">ZYK</a> <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86/" style="font-size: 1.1em; color: #999">计算机组成原理</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline">
+      <i class="fas fa-archive"></i>
+      <span>Archives</span>
+      
+    </div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/10/">
+            <span class="card-archive-list-date">
+              十月 2026
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/03/">
+            <span class="card-archive-list-date">
+              三月 2026
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/01/">
+            <span class="card-archive-list-date">
+              一月 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2025/12/">
+            <span class="card-archive-list-date">
+              十二月 2025
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2025/06/">
+            <span class="card-archive-list-date">
+              六月 2025
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2025/04/">
+            <span class="card-archive-list-date">
+              四月 2025
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2023/01/">
+            <span class="card-archive-list-date">
+              一月 2023
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">9</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastpushdate="2026-11-01T23:17:05.402Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(https://t.alcy.cc/fj);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">©&nbsp;2025 - 2026 By lost.in</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.2"></script><script src="/js/main.js?v=5.5.2"></script><div class="js-pjax"><script>(() => {
+  const loadMathjax = () => {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: [
+            // Four font extension packages (optional)
+            //- '[tex]/bbm',
+            //- '[tex]/bboldx',
+            //- '[tex]/dsfont',
+            '[tex]/mhchem'
+          ],
+          paths: {
+            'mathjax-newcm': '[mathjax]/../@mathjax/mathjax-newcm-font',
+
+            //- // Four font extension packages (optional)
+            //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
+            //- 'mathjax-bboldx-extension': '[mathjax]/../@mathjax/mathjax-bboldx-font-extension',
+            //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
+            'mathjax-mhchem-extension': '[mathjax]/../@mathjax/mathjax-mhchem-font-extension'
+          }
+        },
+        output: {
+          font: 'mathjax-newcm',
+        },
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+          packages: {
+            '[+]': [
+              'mhchem'
+            ]
+          }
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          enableMenu: true,
+          menuOptions: {
+            settings: {
+              enrich: false  // Turn off Braille and voice narration text automatic generation
+            }
+          },
+          renderActions: {
+            findScript: [10, doc => {
+              for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+                const display = !!node.type.match(/; *mode=display/)
+                const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+                const text = document.createTextNode('')
+                node.parentNode.replaceChild(text, node)
+                math.start = {node: text, delim: '', n: 0}
+                math.end = {node: text, delim: '', n: 0}
+                doc.math.push(math)
+              }
+            }, '']
+          }
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.startup.document.state(0)
+      MathJax.texReset()
+      MathJax.typesetPromise()
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  window.pjax ? loadMathjax() : window.addEventListener('load', loadMathjax)
+})()</script></div><script async="" data-pjax="" src="/"></script></div></body></html>
