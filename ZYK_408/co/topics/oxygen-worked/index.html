@@ -1,0 +1,677 @@
+<!DOCTYPE html><html lang="zh-cn" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>氧气强化讲义：原题、图解与完整推导 | lost.in</title><meta name="author" content="lost.in"><meta name="copyright" content="lost.in"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本篇以你提供的《氧气408笔记·组成原理强化部分》为直接依据。下列九组题均标明讲义PDF页码，保留原题、代码或手写图；文字解答按各小问重新推导。讲义收录的王道模拟题与统考题保留原来源标注。    题目 讲义PDF页 核心问题    1 无符号加减与标志位 73—74、22 真实结果、机器位型与标志为何不同   2 向量点积与Cache冲突 108 逐次访问表；改相联度、块长与数组布局   3 四路">
+<meta property="og:type" content="website">
+<meta property="og:title" content="氧气强化讲义：原题、图解与完整推导">
+<meta property="og:url" content="https://00lostin00.github.io/ZYK_408/co/topics/oxygen-worked/index.html">
+<meta property="og:site_name" content="lost.in">
+<meta property="og:description" content="本篇以你提供的《氧气408笔记·组成原理强化部分》为直接依据。下列九组题均标明讲义PDF页码，保留原题、代码或手写图；文字解答按各小问重新推导。讲义收录的王道模拟题与统考题保留原来源标注。    题目 讲义PDF页 核心问题    1 无符号加减与标志位 73—74、22 真实结果、机器位型与标志为何不同   2 向量点积与Cache冲突 108 逐次访问表；改相联度、块长与数组布局   3 四路">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://00lostin00.github.io/images/tx.jpg">
+<meta property="article:published_time" content="2026-11-01T22:46:46.742Z">
+<meta property="article:modified_time" content="2026-11-01T22:46:46.742Z">
+<meta property="article:author" content="lost.in">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://00lostin00.github.io/images/tx.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/images/mrs.jpg"><link rel="canonical" href="https://00lostin00.github.io/ZYK_408/co/topics/oxygen-worked/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"><link rel="preconnect" href="//busuanzi.ibruce.info"><link rel="stylesheet" href="/css/index.css?v=5.5.2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.12.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '氧气强化讲义：原题、图解与完整推导',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'page'
+}</script><link rel="stylesheet" href="/css/transpancy.css"><link rel="stylesheet" href="/co-notes.css"><meta name="generator" content="Hexo 8.1.1"></head><body><div id="web_bg" style="background-image: url(https://t.alcy.cc/fj);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/images/tx.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">9</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">5</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="https://00lostin00.github.io/"><i class="fa-fw fas fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/gossip/"><i class="fa-fw fas fa-gamepad"></i><span> 闲话</span></a></div><div class="menus_item"><a class="site-page" href="/algo/"><i class="fa-fw fas fa-book-open"></i><span> 算法档案</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-fish"></i><span> 考研</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/ZYK/"><i class="fa-fw fas fa-gamepad"></i><span> 专业课</span></a></li><li><a class="site-page child" href="/ZYK_408/co/"><i class="fa-fw fas fa-microchip"></i><span> 计算机组成原理</span></a></li><li><a class="site-page child" href="/categories/math/"><i class="fa-fw fas fa-tools"></i><span> 数学</span></a></li><li><a class="site-page child" href="/categories/english/"><i class="fa-fw fas fa-anchor"></i><span> 英语</span></a></li><li><a class="site-page child" href="/Politics/"><i class="fa-fw fas fa-gamepad"></i><span> 政治</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="not-home-page" id="page-header" style="background-image: url(https://t.alcy.cc/fj);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">lost.in</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="https://00lostin00.github.io/"><i class="fa-fw fas fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/gossip/"><i class="fa-fw fas fa-gamepad"></i><span> 闲话</span></a></div><div class="menus_item"><a class="site-page" href="/algo/"><i class="fa-fw fas fa-book-open"></i><span> 算法档案</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-fish"></i><span> 考研</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/ZYK/"><i class="fa-fw fas fa-gamepad"></i><span> 专业课</span></a></li><li><a class="site-page child" href="/ZYK_408/co/"><i class="fa-fw fas fa-microchip"></i><span> 计算机组成原理</span></a></li><li><a class="site-page child" href="/categories/math/"><i class="fa-fw fas fa-tools"></i><span> 数学</span></a></li><li><a class="site-page child" href="/categories/english/"><i class="fa-fw fas fa-anchor"></i><span> 英语</span></a></li><li><a class="site-page child" href="/Politics/"><i class="fa-fw fas fa-gamepad"></i><span> 政治</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于我</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title">氧气强化讲义：原题、图解与完整推导</h1></div></header><main class="layout" id="content-inner"><div id="page"><div class="top-img" style="background-image: url(https://t.alcy.cc/fj);"></div><div class="container" id="article-container"><div class="co-notes-content"><p>本篇以你提供的《氧气408笔记·组成原理强化部分》为直接依据。下列九组题均标明讲义PDF页码，保留原题、代码或手写图；文字解答按各小问重新推导。讲义收录的王道模拟题与统考题保留原来源标注。</p>
+<table>
+<thead>
+<tr>
+<th>题目</th>
+<th>讲义PDF页</th>
+<th>核心问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 无符号加减与标志位</td>
+<td>73—74、22</td>
+<td>真实结果、机器位型与标志为何不同</td>
+</tr>
+<tr>
+<td>2 向量点积与Cache冲突</td>
+<td>108</td>
+<td>逐次访问表；改相联度、块长与数组布局</td>
+</tr>
+<tr>
+<td>3 四路Cache与重复扫描</td>
+<td>109</td>
+<td>地址划分、总容量、LRU与平均时间</td>
+</tr>
+<tr>
+<td>4 2013统考存储与总线</td>
+<td>114—115</td>
+<td>首次等待、突发传送与CPU停顿</td>
+</tr>
+<tr>
+<td>5 2020统考Cache</td>
+<td>115—116</td>
+<td>标记、LRU、写策略与数组缺失</td>
+</tr>
+<tr>
+<td>6 取指数据通路</td>
+<td>144—146</td>
+<td>沿图确定MUX控制和跳转范围</td>
+</tr>
+<tr>
+<td>7 MIPS构造32位地址</td>
+<td>188—189</td>
+<td>零扩展与符号扩展为何改变高16位</td>
+</tr>
+<tr>
+<td>8 2024统考机器级程序</td>
+<td>198—200</td>
+<td>数组、字节序、分页与机器编码</td>
+</tr>
+<tr>
+<td>9 MIPS过程调用与栈帧</td>
+<td>188手写图</td>
+<td>保存位置、数组地址与返回地址</td>
+</tr>
+</tbody></table>
+<p><a href="/ZYK_408/co/wangdao/">王道原题与教材答案</a> · <a href="/ZYK_408/co/wangdao/selected/">保留的王道选择题分析</a></p>
+<h2 id="1-无符号加减：先做机器运算，再解释结果"><a href="#1-无符号加减：先做机器运算，再解释结果" class="headerlink" title="1. 无符号加减：先做机器运算，再解释结果"></a>1. 无符号加减：先做机器运算，再解释结果</h2><p><strong>题目来源：</strong>讲义PDF第73—74页，标注“王道模拟卷二”。8位机器，x=68、y=80，分别放在A、B，问加减结果及Cout、ZF、CF，并解释最高位进位的含义。</p>
+<p><img src="/images/408-co/oxygen/p074.png" alt="氧气讲义第74页题目续页与手写加法推导"></p>
+<p><a href="/images/408-co/oxygen/p073.png">查看题干前页</a></p>
+<h3 id="先读懂加减电路"><a href="#先读懂加减电路" class="headerlink" title="先读懂加减电路"></a>先读懂加减电路</h3><p><img src="/images/408-co/oxygen/p022.png" alt="氧气讲义第22页ALU、Sub与标志位关系原图"></p>
+<p>沿图走：A直接进入加法器；B在Sub=1时取反；最低位进位置为Sub。因此统一做<script type="math/tex">A+(B\oplus\{8\{Sub\}\})+Sub</script>，只保留低8位。先算这个硬件结果，再根据题目指定的“无符号”判断是否可表示。</p>
+<h3 id="逐小问解答"><a href="#逐小问解答" class="headerlink" title="逐小问解答"></a>逐小问解答</h3><ol>
+<li><script type="math/tex">68=40H+04H=44H</script>，<script type="math/tex">80=50H</script>。A=44H，B=50H。</li>
+<li>加法<script type="math/tex">44H+50H=94H</script>，即148，处于无符号0—255内，结果正确。没有第9位进位，Cout=0；结果非零，ZF=0；加法CF=Cout=0。94H最高位虽为1，也不表示无符号加法错误。</li>
+<li>减法先将50H按位取反为AFH，再计算<script type="math/tex">44H+AFH+1=F4H</script>，没有第9位进位。故D=F4H、Cout=0、ZF=0。采用讲义的借位定义<script type="math/tex">CF=Cout\oplus Sub</script>，Sub=1，所以CF=1。数学结果68−80=−12超出无符号范围；F4H读作244，是模256结果，不能称它等于数学上的−12。</li>
+<li>加法Cout=1表示超过8位无符号上界；减法实现中Cout=1表示“不借位”，所以减法CF与Cout相反。不能统一说“最高位进位就是借位”。</li>
+<li>无符号数常用于地址、长度、计数和位集合。机器无符号运算按模<script type="math/tex">2^8</script>归约，不触发有符号溢出异常，并不意味着范围永不超限；需要用CF、范围检查或更宽中间量判断。</li>
+</ol>
+<p><strong>验算：</strong><script type="math/tex">F4H+50H=144H</script>，取低8位回到44H。若同样的A、B改作有符号正数，68+80超出127，OF会为1，而CF仍是0；两种标志回答的是不同问题。</p>
+<h2 id="2-向量点积：空间局部性好，为什么仍能全部缺失"><a href="#2-向量点积：空间局部性好，为什么仍能全部缺失" class="headerlink" title="2. 向量点积：空间局部性好，为什么仍能全部缺失"></a>2. 向量点积：空间局部性好，为什么仍能全部缺失</h2><p><strong>题目来源：</strong>讲义PDF第108页，标注“王道模拟卷一”。原代码循环8次，float占4B，sum和i放在寄存器；x从40H开始，y紧随x。按每轮先x[i]、再y[i]模拟，Cache初始为空。</p>
+<p><img src="/images/408-co/oxygen/p108.png" alt="氧气讲义第108页点积代码与四个小问"></p>
+<h3 id="第一步：把C代码展开成地址序列"><a href="#第一步：把C代码展开成地址序列" class="headerlink" title="第一步：把C代码展开成地址序列"></a>第一步：把C代码展开成地址序列</h3><p>x[i]地址为<script type="math/tex">40H+4i</script>，x[8]共32B，所以y起址60H，y[i]地址为<script type="math/tex">60H+4i</script>。一共16次数据读取；sum和i没有额外内存访问。每个数组元素只读一次，元素层面的时间局部性弱，顺序读相邻元素体现空间局部性。</p>
+<h3 id="第二步：直接映射，32B-Cache、16B块"><a href="#第二步：直接映射，32B-Cache、16B块" class="headerlink" title="第二步：直接映射，32B Cache、16B块"></a>第二步：直接映射，32B Cache、16B块</h3><p>Cache只有2行，行号=主存块号mod2。x的两个块号为4、5，y的两个块号为6、7；4与6争第0行，5与7争第1行。</p>
+<table>
+<thead>
+<tr>
+<th>i</th>
+<th>x地址／块／行</th>
+<th>x命中？</th>
+<th>y地址／块／行</th>
+<th>y命中？</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>40H／4／0</td>
+<td>否</td>
+<td>60H／6／0</td>
+<td>否</td>
+<td>y把刚装入的x块换出</td>
+</tr>
+<tr>
+<td>1</td>
+<td>44H／4／0</td>
+<td>否</td>
+<td>64H／6／0</td>
+<td>否</td>
+<td>x、y互相换出</td>
+</tr>
+<tr>
+<td>2</td>
+<td>48H／4／0</td>
+<td>否</td>
+<td>68H／6／0</td>
+<td>否</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4CH／4／0</td>
+<td>否</td>
+<td>6CH／6／0</td>
+<td>否</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>4</td>
+<td>50H／5／1</td>
+<td>否</td>
+<td>70H／7／1</td>
+<td>否</td>
+<td>改为第1行冲突</td>
+</tr>
+<tr>
+<td>5</td>
+<td>54H／5／1</td>
+<td>否</td>
+<td>74H／7／1</td>
+<td>否</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>6</td>
+<td>58H／5／1</td>
+<td>否</td>
+<td>78H／7／1</td>
+<td>否</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>7</td>
+<td>5CH／5／1</td>
+<td>否</td>
+<td>7CH／7／1</td>
+<td>否</td>
+<td>同上</td>
+</tr>
+</tbody></table>
+<p>命中0次，命中率0%。不能用“一个块装4个float”直接推出75%；必须先保证这个块在下一次用到时还留在Cache里。</p>
+<h3 id="第三步：改2路组相联、8B块"><a href="#第三步：改2路组相联、8B块" class="headerlink" title="第三步：改2路组相联、8B块"></a>第三步：改2路组相联、8B块</h3><p>仍为32B数据区，4行、2组，每组2路。x块号8—11，y块号12—15。每一对x、y块落在同一组，但两路恰好能同时容纳它们。每块包含2个float。</p>
+<table>
+<thead>
+<tr>
+<th>迭代对</th>
+<th>偶数轮x／y</th>
+<th>奇数轮x／y</th>
+<th>该两轮合计</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0、1</td>
+<td>缺失／缺失</td>
+<td>命中／命中</td>
+<td>2命中、2缺失</td>
+</tr>
+<tr>
+<td>2、3</td>
+<td>缺失／缺失</td>
+<td>命中／命中</td>
+<td>2命中、2缺失</td>
+</tr>
+<tr>
+<td>4、5</td>
+<td>缺失／缺失</td>
+<td>命中／命中</td>
+<td>2命中、2缺失</td>
+</tr>
+<tr>
+<td>6、7</td>
+<td>缺失／缺失</td>
+<td>命中／命中</td>
+<td>2命中、2缺失</td>
+</tr>
+</tbody></table>
+<p>命中8/16=50%。访问后面的新块时虽然仍要LRU替换，但被换出的旧块此后不再需要。</p>
+<h3 id="第四步：原直接映射条件下，仅把x定义为float-12"><a href="#第四步：原直接映射条件下，仅把x定义为float-12" class="headerlink" title="第四步：原直接映射条件下，仅把x定义为float[12]"></a>第四步：原直接映射条件下，仅把x定义为float[12]</h3><p>循环边界仍为i&lt;8，x占用的存储区却增至48B，所以y起址变为70H。此时前4轮读x块4（行0）与y块7（行1），后4轮读x块5（行1）与y块8（行0）。每个阶段两数组不冲突，各块首次缺失，其后三次命中。共4次缺失、12次命中，命中率75%。</p>
+<p><strong>验算与思考：</strong>改数组声明影响了y的地址，并未把循环变为12次。这一问考的是布局变化，而不是单纯增加数据量。</p>
+<h2 id="3-四路Cache：比容量只多四个块，不等于只缺失四次"><a href="#3-四路Cache：比容量只多四个块，不等于只缺失四次" class="headerlink" title="3. 四路Cache：比容量只多四个块，不等于只缺失四次"></a>3. 四路Cache：比容量只多四个块，不等于只缺失四次</h2><p><strong>题目来源：</strong>讲义PDF第109页，标注“王道模拟卷三”。64KiB字节地址空间，4KiB数据Cache，64B块，4路组相联、LRU、写回。顺序读地址0—4344，重复16遍；Cache20ns，主存200ns。</p>
+<p><img src="/images/408-co/oxygen/p109.png" alt="氧气讲义第109页完整题干"></p>
+<h3 id="地址字段与总容量"><a href="#地址字段与总容量" class="headerlink" title="地址字段与总容量"></a>地址字段与总容量</h3><p>地址16位；Cache共4096/64=64行，分16组。偏移6位、组号4位、Tag6位，依次为[5:0]、[9:6]、[15:10]。</p>
+<p>每行数据512bit、Tag6bit、有效位1bit、脏位1bit。若LRU按每行2位年龄计数器实现，总计<script type="math/tex">64(512+6+1+1+2)=33408</script>bit。题干没有明确LRU编码，因此应写出采用的实现；若以每组5位编码24种精确次序，则为<script type="math/tex">64\times520+16\times5=33360</script>bit，不能声称任意实现必为同一总位数。</p>
+<h3 id="按组分析重复扫描"><a href="#按组分析重复扫描" class="headerlink" title="按组分析重复扫描"></a>按组分析重复扫描</h3><p>4344是最后一个字节地址，故每遍4345次访问，覆盖块号0—67，共68块。组0收到块0、16、32、48、64；组1—3同样各5块；组4—15各4块。</p>
+<p>第一遍每个块首次读取缺失，共68次。第一遍结束时，组0保留16、32、48、64，块0已被淘汰。第二遍按0、16、32、48、64再次访问：装0淘汰16，随后装16淘汰32，依次循环，五个块全部缺失。组1—3也是如此；其余12组始终容得下自己的4个块，第二遍起均命中。</p>
+<p>因此第2—16遍，每遍缺失<script type="math/tex">4\times5=20</script>次，而不是4次。总缺失<script type="math/tex">68+15\times20=368</script>；总访问<script type="math/tex">4345\times16=69520</script>。</p>
+<p>串行先查Cache、缺失再访主存的模型下：</p>
+<p><script type="math/tex; mode=display">T_{avg}=20+\frac{368}{69520}\times200\approx21.059\text{ ns}</script></p>
+<p>全程只读，没有把数据写脏，不额外产生脏块回写。若题目把200ns定义为“包含Cache查询的缺失总时间”，应改为命中、缺失分支加权；不能混用时间口径。</p>
+<h2 id="4-2013统考：把突发总线事务画成三个阶段"><a href="#4-2013统考：把突发总线事务画成三个阶段" class="headerlink" title="4. 2013统考：把突发总线事务画成三个阶段"></a>4. 2013统考：把突发总线事务画成三个阶段</h2><p><strong>题目来源：</strong>讲义PDF第114—115页。CPU800MHz、命中CPI4，32B块；8体交叉，每体32bit，存储周期40ns；总线32bit、200MHz，突发32B。</p>
+<p><img src="/images/408-co/oxygen/p114.png" alt="氧气讲义第114页统考题"></p>
+<p><a href="/images/408-co/oxygen/p115.png">第4小问原图</a></p>
+<h3 id="各小问的推导"><a href="#各小问的推导" class="headerlink" title="各小问的推导"></a>各小问的推导</h3><ol>
+<li>CPU周期<script type="math/tex">1/800MHz=1.25</script>ns；总线周期<script type="math/tex">1/200MHz=5</script>ns。总线每周期传4B，峰值<script type="math/tex">4B/5ns=800</script>MB/s，按十进制MB计算。</li>
+<li>一次事务正好传32B，与Cache块等大，回填一块需1次事务。8体交叉不等于需要8次总线事务。</li>
+<li>32B包含8个4B字。按题目的三个串行阶段，传首地址和命令5ns，准备40ns，连续传8字用40ns，共85ns。</li>
+</ol>
+<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">0        5                         45                  85 ns</span><br><span class="line">| 地址命令 |------ 存储器准备40ns ------| D0 D1 … D7（8×5ns）|</span><br></pre></td></tr></tbody></table></figure>
+
+<ol start="4">
+<li>100条指令的命中基础执行时间<script type="math/tex">100\times4\times1.25=500</script>ns。访问次数<script type="math/tex">100\times1.2=120</script>，缺失次数<script type="math/tex">120\times5\%=6</script>，新增停顿<script type="math/tex">6\times85=510</script>ns；执行时间1010ns，对应808个CPU周期。</li>
+</ol>
+<p><strong>为什么不能再算取指缺失：</strong>“平均每条指令1.2次访存”已经给出本题的总访存率；再额外加100次取指会重复计算。题设忽略替换等开销，也没有未命中与CPU计算重叠的条件。</p>
+<p><strong>验算：</strong>总线的有效事务带宽32B/85ns≈376.47MB/s，小于800MB/s峰值；因为85ns包含寻址和等待，二者不能互相替代。</p>
+<h2 id="5-2020统考：写数组时，缺失次数为何仍是64"><a href="#5-2020统考：写数组时，缺失次数为何仍是64" class="headerlink" title="5. 2020统考：写数组时，缺失次数为何仍是64"></a>5. 2020统考：写数组时，缺失次数为何仍是64</h2><p><strong>题目来源：</strong>讲义PDF第115—116页。32位地址，32KiB数据区，64B块，8路、LRU、直写。循环<code>s[k]=2*s[k]</code>，k=0—1023，int为4B，起址008000C0H。</p>
+<p><img src="/images/408-co/oxygen/p115.png" alt="氧气讲义第115页2020题干与代码"></p>
+<p><img src="/images/408-co/oxygen/p116.png" alt="氧气讲义第116页后续小问"></p>
+<h3 id="结构字段"><a href="#结构字段" class="headerlink" title="结构字段"></a>结构字段</h3><p>共512行、64组，偏移6位、组号6位，Tag为32−6−6=20位。教材常用每行3位LRU年龄表示8路次序；直写命中时同时更新主存，不需脏位，但仍需有效位。</p>
+<h3 id="数组读写顺序"><a href="#数组读写顺序" class="headerlink" title="数组读写顺序"></a>数组读写顺序</h3><p>起址C0H能被64整除，数组4096B恰好覆盖64个块。每块容纳16个int。第一个元素先读时缺失并装块，随后对同一元素的写命中；之后15个元素的读写均命中。这里不能把“每元素一读一写”直接当成两次缺失。</p>
+<p>于是数组读取缺失64次，写入没有额外缺失。直写会产生向下层的写流量，写流量不等于Cache缺失次数。数据块总量只有4KiB，也不产生本例的容量替换。</p>
+<h3 id="指令地址00010003H怎样查Cache"><a href="#指令地址00010003H怎样查Cache" class="headerlink" title="指令地址00010003H怎样查Cache"></a>指令地址00010003H怎样查Cache</h3><p>把地址按20/6/6拆分：Tag=10H，组号0，块内偏移3。并行比较第0组8行的有效位与Tag。初始空，全部无效，发生缺失；从主存调入00010000H—0001003FH的64B块，填入一条空行，置有效位、写Tag并更新替换状态，然后从偏移3处取所需内容。</p>
+<p>这一问说“读取主存单元”，并未要求在地址3处开始一条对齐的32位指令；不要自行补出跨块读取条件。</p>
+<h2 id="6-取指数据通路：为什么图中PC加1，而指令地址加4"><a href="#6-取指数据通路：为什么图中PC加1，而指令地址加4" class="headerlink" title="6. 取指数据通路：为什么图中PC加1，而指令地址加4"></a>6. 取指数据通路：为什么图中PC加1，而指令地址加4</h2><p><strong>题目来源：</strong>讲义PDF第144—146页，标注“王道模拟卷一”。图中的PC只保存地址高30位，所有指令均为4B且对齐。</p>
+<p><img src="/images/408-co/oxygen/p145.png" alt="氧气讲义第145页取指电路原图，含两个MUX与SignExt"></p>
+<p><a href="/images/408-co/oxygen/p144.png">题干前页</a> · <a href="/images/408-co/oxygen/p146.png">小问续页</a></p>
+<h3 id="先沿图找三条数据路线"><a href="#先沿图找三条数据路线" class="headerlink" title="先沿图找三条数据路线"></a>先沿图找三条数据路线</h3><p>设Q为PC保存的30位量。指令存储器的实际字节地址为<script type="math/tex">Q\ll2</script>。顺序路线先算Q+1，因此转换为字节地址后恰好加4。分支路线在Q+1上再加符号扩展的imm16；跳转路线把当前PC高4位与Target26位拼接。</p>
+<p>控制输入有Branch、Zero、Jump；数据输入有imm16和Target26。Branch标识分支指令，Zero给比较结果，二者相与控制第一个MUX；Jump控制第二个MUX选择拼接目标。</p>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>Branch</th>
+<th>Zero</th>
+<th>Jump</th>
+<th>第一个MUX选什么</th>
+<th>最终PC输入</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>普通顺序执行</td>
+<td>0</td>
+<td>X</td>
+<td>0</td>
+<td>Q+1</td>
+<td>Q+1</td>
+</tr>
+<tr>
+<td>分支条件不满足</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>Q+1</td>
+<td>Q+1</td>
+</tr>
+<tr>
+<td>分支条件满足</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>Q+1+SEXT(imm16)</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>无条件Jump</td>
+<td>X</td>
+<td>X</td>
+<td>1</td>
+<td>不影响最终输出</td>
+<td>PC高4位拼Target26位</td>
+</tr>
+</tbody></table>
+<p>X表示该输入不影响此情形的输出；若题目要求全部填0/1，可将X填0。不能把Zero当成译码器生成的“跳转命令”，它来自运算比较结果。</p>
+<h3 id="其余小问"><a href="#其余小问" class="headerlink" title="其余小问"></a>其余小问</h3><ul>
+<li>这张单周期图每周期均更新PC，不必额外设写使能；这只对题图成立。引入流水线冻结、访存等待后，PC常需要写使能。</li>
+<li>Target有26位，当前高4位固定，可选<script type="math/tex">2^{26}</script>个对齐指令地址；覆盖的字节区域大小<script type="math/tex">2^{28}</script>B=256MiB。指令数与字节数相差4倍。</li>
+<li>SignExt将16位有符号位移扩至30位，复制符号位以保留负位移。字节语义的位移还相当于左移2位；图已省去低2位，不能在30位路径里再乘4。</li>
+</ul>
+<p><strong>边界要按图：</strong>这里拼接的是题图给出的“当前PC高4位”。某些MIPS规范使用PC+4高4位；跨越256MiB边界时二者可能不同，不能用熟悉的规则改掉题图。</p>
+<h2 id="7-MIPS装载地址：为什么有时高16位要加1"><a href="#7-MIPS装载地址：为什么有时高16位要加1" class="headerlink" title="7. MIPS装载地址：为什么有时高16位要加1"></a>7. MIPS装载地址：为什么有时高16位要加1</h2><p><strong>题目来源：</strong>讲义PDF第188—189页。比较<code>lui+ori+lw</code>与<code>lui+lw</code>两种装载32位地址A的方法。</p>
+<p><img src="/images/408-co/oxygen/p189.png" alt="氧气讲义第189页指令与完整问题"></p>
+<p>立即数字段16位，不能将任意32位地址完整放入一个16位字段。第一种方法先把A_upper放在高16位，即在其低位补16个0；ori对A_lower做零扩展，即在高位补16个0，然后按位或，得到完整A。①填“低位”，②填“高位”，③填“或”。</p>
+<p>第二种方法的lw对低16位做符号扩展。设低16位无符号值为L：</p>
+<table>
+<thead>
+<tr>
+<th>L的最高位</th>
+<th>lw实际加上的位移</th>
+<th>调整后的高16位U’</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>L</td>
+<td>U</td>
+</tr>
+<tr>
+<td>1</td>
+<td>L−65536</td>
+<td>U+1（取低16位）</td>
+</tr>
+</tbody></table>
+<p>原因是<script type="math/tex">((U+1)\ll16)+(L-65536)=(U\ll16)+L</script>，多加的一个65536恰好抵消符号扩展的负差。</p>
+<p><strong>带数验算：</strong>A=1234FEDCH，若直接用U=1234H，lw的FEDCH被解释为−124H，结果是1233FEDCH，少了10000H。改用1235H则得到1234FEDCH。低半字最高位为0时无须补偿；用ori构造时也无须补偿。</p>
+<h2 id="8-2024统考：数组、字节序、页号与机器编码一起算"><a href="#8-2024统考：数组、字节序、页号与机器编码一起算" class="headerlink" title="8. 2024统考：数组、字节序、页号与机器编码一起算"></a>8. 2024统考：数组、字节序、页号与机器编码一起算</h2><p><strong>题目来源：</strong>讲义PDF第198—200页。以下两页保留了题图的指令格式、完整指令序列及内存字节表。</p>
+<p><img src="/images/408-co/oxygen/p199.png" alt="氧气讲义第199页指令格式和四条指令"></p>
+<p><img src="/images/408-co/oxygen/p200.png" alt="氧气讲义第200页内存字节表和编码小问"></p>
+<h3 id="从指令反推寄存器角色"><a href="#从指令反推寄存器角色" class="headerlink" title="从指令反推寄存器角色"></a>从指令反推寄存器角色</h3><p><code>slli r4,r2,2</code>把下标乘4，故r2存i；<code>add r4,r3,r4</code>加入数组首地址，故r3存a的首址；<code>lw r5,0(r4)</code>读取a[i]；<code>add r1,r1,r5</code>累加，故r1存sum。r4是有效地址临时量，r5是数组元素临时量。</p>
+<h3 id="逐条跟踪机器数"><a href="#逐条跟踪机器数" class="headerlink" title="逐条跟踪机器数"></a>逐条跟踪机器数</h3><p>给定i=5，r3=0013DFF0H，r1=00001332H。</p>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>计算</th>
+<th>执行后关键寄存器</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>slli r4,r2,2</td>
+<td>5×4=20=14H</td>
+<td>r4=00000014H</td>
+</tr>
+<tr>
+<td>add r4,r3,r4</td>
+<td>0013DFF0H+14H</td>
+<td>r4=0013E004H</td>
+</tr>
+<tr>
+<td>lw r5,0(r4)</td>
+<td>读取E004—E007四字节</td>
+<td>r5=FFFFECDCH</td>
+</tr>
+<tr>
+<td>add r1,r1,r5</td>
+<td>00001332H+FFFFECDCH，保留32位</td>
+<td>r1=0000000EH</td>
+</tr>
+</tbody></table>
+<p>原图E004—E007从低地址到高地址依次DC、EC、FF、FF。小端要求低地址放最低有效字节，因此机器数FFFFECDCH，按补码为−4900；原sum=4914，相加14，与0000000EH一致。</p>
+<h3 id="页号与最少页数"><a href="#页号与最少页数" class="headerlink" title="页号与最少页数"></a>页号与最少页数</h3><p>4KiB页意味着低12位是页内偏移。0013E004H的页号为0013EH，页内偏移004H。数组首址0013DFF0H在前一页，而a[5]已在下一页，因此从数组起点到当前元素的连续区间至少跨2页。不是“访问一个元素，所以整个数组只需一页”。</p>
+<h3 id="按题图编码slli"><a href="#按题图编码slli" class="headerlink" title="按题图编码slli"></a>按题图编码slli</h3><p>字段分别为funct7=0000000、shamt=00010、rs1=00010、funct3=010、rd=00100、opcode=0010011。拼接后：</p>
+<figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">0000000 00010 00010 010 00100 0010011</span><br><span class="line">机器码：00212213H</span><br></pre></td></tr></tbody></table></figure>
+
+<p>这里必须采用题图给出的funct3=010，不套其他指令集手册里的同名助记符编码。若a改为short，元素2B，地址缩放指令改为<code>slli r4,r2,1</code>；若重写整个读取过程，还要使用相应的半字读取与扩展方式，不能仍无条件用lw读4B。</p>
+<h2 id="9-从讲义的栈帧图读出保存位置"><a href="#9-从讲义的栈帧图读出保存位置" class="headerlink" title="9. 从讲义的栈帧图读出保存位置"></a>9. 从讲义的栈帧图读出保存位置</h2><p><strong>图源：</strong>讲义PDF第188页上半部手写图及set_array代码。图中函数分配52B栈帧，包含10个int的数组和三个被保存寄存器。</p>
+<p><img src="/images/408-co/oxygen/p188.png" alt="氧气讲义第188页MIPS栈帧、保存恢复与过程调用手写图"></p>
+<p>设进入函数前SP=S。<code>addi sp,sp,-52</code>后新栈顶S−52。图中保存ra、fp、s1的偏移分别48、44、40，因此实际地址如下：</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>相对新SP的位置</th>
+<th>绝对关系</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>array[0]—array[9]</td>
+<td>0—39字节</td>
+<td>S−52至S−13</td>
+</tr>
+<tr>
+<td>保存的s1</td>
+<td>40(sp)</td>
+<td>S−12</td>
+</tr>
+<tr>
+<td>保存的fp</td>
+<td>44(sp)</td>
+<td>S−8</td>
+</tr>
+<tr>
+<td>保存的ra</td>
+<td>48(sp)</td>
+<td>S−4</td>
+</tr>
+</tbody></table>
+<p><code>move s1,sp</code>令s1保存数组首址。第i项地址是s1+4i，因此循环先把i左移2位，再加s1。<code>jal compare</code>会改写ra，所以非叶函数要先保护自身原来的返回地址；循环中调用compare后仍能继续执行，是因为当前调用的返回位置由jal记录。</p>
+<p>结尾按保存偏移恢复ra、fp、s1，再将sp加52恢复到S，最后<code>jr ra</code>返回调用者。不能先把sp加52再照原偏移恢复，否则三个lw会读到错误位置。</p>
+<p><strong>结构验算：</strong>数组40B加3个4B保存槽恰为52B；i=9的元素占新SP+36至+39，不会覆盖+40处保存的s1。调用者与被调用者的栈帧不能共用同一个“当前SP”去套偏移。</p>
+<nav class="co-notes-nav" aria-label="计组笔记导航"><a href="/ZYK_408/co/">章节目录</a><a href="/ZYK_408/co/wangdao/">王道习题</a><a href="/ZYK_408/co/complete/">完整学习版</a></nav></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/images/tx.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"></div><div class="author-info-name">lost.in</div><div class="author-info-description">仔细看清楚，他年去旅行</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">9</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">3</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">5</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/00lostin00"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><!-- 对 Codeforces 做特殊处理，其他的还是用 Font Awesome--><a class="social-icon" href="https://github.com/00lostin00" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><!-- 对 Codeforces 做特殊处理，其他的还是用 Font Awesome--><a class="social-icon" href="https://space.bilibili.com/487246708" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #00A1D6;"></i></a><!-- 对 Codeforces 做特殊处理，其他的还是用 Font Awesome--><a class="social-icon" href="https://www.zhihu.com/people/lou-kong-83-23" target="_blank" title="Zhihu"><i class="fab fa-zhihu" style="color: #0084ff;"></i></a><!-- 对 Codeforces 做特殊处理，其他的还是用 Font Awesome--><a class="social-icon" href="https://codeforces.com/profile/lost.in" target="_blank" title="Codeforces"><img class="cf-icon" src="/images/cflogo.svg" alt="Codeforces" style="width: 25px; height: 20px;"></a><!-- 对 Codeforces 做特殊处理，其他的还是用 Font Awesome--><a class="social-icon" href="mailto:1409423207@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E6%97%A0%E7%AC%A6%E5%8F%B7%E5%8A%A0%E5%87%8F%EF%BC%9A%E5%85%88%E5%81%9A%E6%9C%BA%E5%99%A8%E8%BF%90%E7%AE%97%EF%BC%8C%E5%86%8D%E8%A7%A3%E9%87%8A%E7%BB%93%E6%9E%9C"><span class="toc-text">1. 无符号加减：先做机器运算，再解释结果</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%88%E8%AF%BB%E6%87%82%E5%8A%A0%E5%87%8F%E7%94%B5%E8%B7%AF"><span class="toc-text">先读懂加减电路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%90%E5%B0%8F%E9%97%AE%E8%A7%A3%E7%AD%94"><span class="toc-text">逐小问解答</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E5%90%91%E9%87%8F%E7%82%B9%E7%A7%AF%EF%BC%9A%E7%A9%BA%E9%97%B4%E5%B1%80%E9%83%A8%E6%80%A7%E5%A5%BD%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BB%8D%E8%83%BD%E5%85%A8%E9%83%A8%E7%BC%BA%E5%A4%B1"><span class="toc-text">2. 向量点积：空间局部性好，为什么仍能全部缺失</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E6%8A%8AC%E4%BB%A3%E7%A0%81%E5%B1%95%E5%BC%80%E6%88%90%E5%9C%B0%E5%9D%80%E5%BA%8F%E5%88%97"><span class="toc-text">第一步：把C代码展开成地址序列</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E7%9B%B4%E6%8E%A5%E6%98%A0%E5%B0%84%EF%BC%8C32B-Cache%E3%80%8116B%E5%9D%97"><span class="toc-text">第二步：直接映射，32B Cache、16B块</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E6%94%B92%E8%B7%AF%E7%BB%84%E7%9B%B8%E8%81%94%E3%80%818B%E5%9D%97"><span class="toc-text">第三步：改2路组相联、8B块</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5%EF%BC%9A%E5%8E%9F%E7%9B%B4%E6%8E%A5%E6%98%A0%E5%B0%84%E6%9D%A1%E4%BB%B6%E4%B8%8B%EF%BC%8C%E4%BB%85%E6%8A%8Ax%E5%AE%9A%E4%B9%89%E4%B8%BAfloat-12"><span class="toc-text">第四步：原直接映射条件下，仅把x定义为float[12]</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E5%9B%9B%E8%B7%AFCache%EF%BC%9A%E6%AF%94%E5%AE%B9%E9%87%8F%E5%8F%AA%E5%A4%9A%E5%9B%9B%E4%B8%AA%E5%9D%97%EF%BC%8C%E4%B8%8D%E7%AD%89%E4%BA%8E%E5%8F%AA%E7%BC%BA%E5%A4%B1%E5%9B%9B%E6%AC%A1"><span class="toc-text">3. 四路Cache：比容量只多四个块，不等于只缺失四次</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%B0%E5%9D%80%E5%AD%97%E6%AE%B5%E4%B8%8E%E6%80%BB%E5%AE%B9%E9%87%8F"><span class="toc-text">地址字段与总容量</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8C%89%E7%BB%84%E5%88%86%E6%9E%90%E9%87%8D%E5%A4%8D%E6%89%AB%E6%8F%8F"><span class="toc-text">按组分析重复扫描</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-2013%E7%BB%9F%E8%80%83%EF%BC%9A%E6%8A%8A%E7%AA%81%E5%8F%91%E6%80%BB%E7%BA%BF%E4%BA%8B%E5%8A%A1%E7%94%BB%E6%88%90%E4%B8%89%E4%B8%AA%E9%98%B6%E6%AE%B5"><span class="toc-text">4. 2013统考：把突发总线事务画成三个阶段</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%84%E5%B0%8F%E9%97%AE%E7%9A%84%E6%8E%A8%E5%AF%BC"><span class="toc-text">各小问的推导</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-2020%E7%BB%9F%E8%80%83%EF%BC%9A%E5%86%99%E6%95%B0%E7%BB%84%E6%97%B6%EF%BC%8C%E7%BC%BA%E5%A4%B1%E6%AC%A1%E6%95%B0%E4%B8%BA%E4%BD%95%E4%BB%8D%E6%98%AF64"><span class="toc-text">5. 2020统考：写数组时，缺失次数为何仍是64</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%93%E6%9E%84%E5%AD%97%E6%AE%B5"><span class="toc-text">结构字段</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E7%BB%84%E8%AF%BB%E5%86%99%E9%A1%BA%E5%BA%8F"><span class="toc-text">数组读写顺序</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8C%87%E4%BB%A4%E5%9C%B0%E5%9D%8000010003H%E6%80%8E%E6%A0%B7%E6%9F%A5Cache"><span class="toc-text">指令地址00010003H怎样查Cache</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E5%8F%96%E6%8C%87%E6%95%B0%E6%8D%AE%E9%80%9A%E8%B7%AF%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9B%BE%E4%B8%ADPC%E5%8A%A01%EF%BC%8C%E8%80%8C%E6%8C%87%E4%BB%A4%E5%9C%B0%E5%9D%80%E5%8A%A04"><span class="toc-text">6. 取指数据通路：为什么图中PC加1，而指令地址加4</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%88%E6%B2%BF%E5%9B%BE%E6%89%BE%E4%B8%89%E6%9D%A1%E6%95%B0%E6%8D%AE%E8%B7%AF%E7%BA%BF"><span class="toc-text">先沿图找三条数据路线</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%B6%E4%BD%99%E5%B0%8F%E9%97%AE"><span class="toc-text">其余小问</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-MIPS%E8%A3%85%E8%BD%BD%E5%9C%B0%E5%9D%80%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%89%E6%97%B6%E9%AB%9816%E4%BD%8D%E8%A6%81%E5%8A%A01"><span class="toc-text">7. MIPS装载地址：为什么有时高16位要加1</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-2024%E7%BB%9F%E8%80%83%EF%BC%9A%E6%95%B0%E7%BB%84%E3%80%81%E5%AD%97%E8%8A%82%E5%BA%8F%E3%80%81%E9%A1%B5%E5%8F%B7%E4%B8%8E%E6%9C%BA%E5%99%A8%E7%BC%96%E7%A0%81%E4%B8%80%E8%B5%B7%E7%AE%97"><span class="toc-text">8. 2024统考：数组、字节序、页号与机器编码一起算</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%8E%E6%8C%87%E4%BB%A4%E5%8F%8D%E6%8E%A8%E5%AF%84%E5%AD%98%E5%99%A8%E8%A7%92%E8%89%B2"><span class="toc-text">从指令反推寄存器角色</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%90%E6%9D%A1%E8%B7%9F%E8%B8%AA%E6%9C%BA%E5%99%A8%E6%95%B0"><span class="toc-text">逐条跟踪机器数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%A1%B5%E5%8F%B7%E4%B8%8E%E6%9C%80%E5%B0%91%E9%A1%B5%E6%95%B0"><span class="toc-text">页号与最少页数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8C%89%E9%A2%98%E5%9B%BE%E7%BC%96%E7%A0%81slli"><span class="toc-text">按题图编码slli</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-%E4%BB%8E%E8%AE%B2%E4%B9%89%E7%9A%84%E6%A0%88%E5%B8%A7%E5%9B%BE%E8%AF%BB%E5%87%BA%E4%BF%9D%E5%AD%98%E4%BD%8D%E7%BD%AE"><span class="toc-text">9. 从讲义的栈帧图读出保存位置</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/ZYK_408/co/complete/" title="计算机组成原理笔记">计算机组成原理笔记</a><time datetime="2026-10-30T04:00:00.000Z" title="Created 2026-10-30 12:00:00">2026-10-30</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/06/%E8%8B%B1%E8%AF%AD%E9%98%85%E8%AF%BB%E5%8D%95%E8%AF%8D/" title="英语阅读单词">英语阅读单词</a><time datetime="2026-10-05T16:00:00.000Z" title="Created 2026-10-06 00:00:00">2026-10-06</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/03/10/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" title="操作系统">操作系统</a><time datetime="2026-03-09T16:00:00.000Z" title="Created 2026-03-10 00:00:00">2026-03-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/03/10/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1/" title="概率论与数理统计">概率论与数理统计</a><time datetime="2026-03-09T16:00:00.000Z" title="Created 2026-03-10 00:00:00">2026-03-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/01/10/%E9%9B%AA%E6%97%A5%E9%97%B2/" title="雪日闲">雪日闲</a><time datetime="2026-01-09T16:00:00.000Z" title="Created 2026-01-10 00:00:00">2026-01-10</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline">
+            <i class="fas fa-folder-open"></i>
+            <span>Categories</span>
+            
+          </div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/ZYK/"><span class="card-category-list-name">ZYK</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/english/"><span class="card-category-list-name">english</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/gossip/"><span class="card-category-list-name">gossip</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/math/"><span class="card-category-list-name">math</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/totorial/"><span class="card-category-list-name">totorial</span><span class="card-category-list-count">2</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/408/" style="font-size: 1.1em; color: #999">408</a> <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86/" style="font-size: 1.1em; color: #999">计算机组成原理</a> <a href="/tags/ZYK/" style="font-size: 1.1em; color: #999">ZYK</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline">
+      <i class="fas fa-archive"></i>
+      <span>Archives</span>
+      
+    </div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/10/">
+            <span class="card-archive-list-date">
+              十月 2026
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/03/">
+            <span class="card-archive-list-date">
+              三月 2026
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/01/">
+            <span class="card-archive-list-date">
+              一月 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2025/12/">
+            <span class="card-archive-list-date">
+              十二月 2025
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2025/06/">
+            <span class="card-archive-list-date">
+              六月 2025
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2025/04/">
+            <span class="card-archive-list-date">
+              四月 2025
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2023/01/">
+            <span class="card-archive-list-date">
+              一月 2023
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">9</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastpushdate="2026-11-01T22:48:49.654Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(https://t.alcy.cc/fj);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">©&nbsp;2025 - 2026 By lost.in</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.2"></script><script src="/js/main.js?v=5.5.2"></script><div class="js-pjax"><script>(() => {
+  const loadMathjax = () => {
+    if (!window.MathJax) {
+      window.MathJax = {
+        loader: {
+          load: [
+            // Four font extension packages (optional)
+            //- '[tex]/bbm',
+            //- '[tex]/bboldx',
+            //- '[tex]/dsfont',
+            '[tex]/mhchem'
+          ],
+          paths: {
+            'mathjax-newcm': '[mathjax]/../@mathjax/mathjax-newcm-font',
+
+            //- // Four font extension packages (optional)
+            //- 'mathjax-bbm-extension': '[mathjax]/../@mathjax/mathjax-bbm-font-extension',
+            //- 'mathjax-bboldx-extension': '[mathjax]/../@mathjax/mathjax-bboldx-font-extension',
+            //- 'mathjax-dsfont-extension': '[mathjax]/../@mathjax/mathjax-dsfont-font-extension',
+            'mathjax-mhchem-extension': '[mathjax]/../@mathjax/mathjax-mhchem-font-extension'
+          }
+        },
+        output: {
+          font: 'mathjax-newcm',
+        },
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+          packages: {
+            '[+]': [
+              'mhchem'
+            ]
+          }
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          enableMenu: true,
+          menuOptions: {
+            settings: {
+              enrich: false  // Turn off Braille and voice narration text automatic generation
+            }
+          },
+          renderActions: {
+            findScript: [10, doc => {
+              for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+                const display = !!node.type.match(/; *mode=display/)
+                const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+                const text = document.createTextNode('')
+                node.parentNode.replaceChild(text, node)
+                math.start = {node: text, delim: '', n: 0}
+                math.end = {node: text, delim: '', n: 0}
+                doc.math.push(math)
+              }
+            }, '']
+          }
+        }
+      }
+
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.startup.document.state(0)
+      MathJax.texReset()
+      MathJax.typesetPromise()
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  window.pjax ? loadMathjax() : window.addEventListener('load', loadMathjax)
+})()</script></div><script async="" data-pjax="" src="/"></script></div></body></html>
