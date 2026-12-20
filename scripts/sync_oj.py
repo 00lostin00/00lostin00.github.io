@@ -94,7 +94,7 @@ def get_text(url, attempts=3, headers=None):
     for trial in range(attempts):
         try:
             host=urlsplit(url).hostname
-            gap={'codeforces.com':2.1,'kenkoooo.com':1.2,'www.luogu.com.cn':1.2,'ac.nowcoder.com':1.1,'www.algowiki.cn':1.0,'www.acwing.com':1.5}.get(host,0)
+            gap={'codeforces.com':2.1,'kenkoooo.com':1.2,'www.luogu.com.cn':1.2,'ac.nowcoder.com':1.1,'www.algowiki.cn':1.0,'www.acwing.com':1.5,'qoj.ac':1.5}.get(host,0)
             if host=='www.luogu.com.cn' and urlsplit(url).path.startswith('/problem/') and not urlsplit(url).path.endswith('/list'):gap=4
             if gap:
                 with HTTP_BUDGET_LOCK:host_lock=HTTP_HOST_LOCKS.setdefault(host,threading.Lock())
@@ -412,6 +412,36 @@ def pull_acwing(handle,previous):
     return pull(handle,previous)
 
 
+def pull_qoj(handle,previous):
+    from sync_qoj import pull
+    return pull(handle,previous)
+
+
+def verified_seed(config, previous):
+    """Keep a verified browser import until the live service supports this OJ."""
+    data=read_json(ROOT/'data/verified_qoj.json',{})
+    configured=next((p for p in config.get('platforms',[]) if p['id']=='qoj'),None)
+    if not configured or data.get('schema')!=1 or data.get('handle')!=configured.get('handle'):
+        return previous
+    info=next((p for p in previous.get('platforms',[]) if p['id']=='qoj'),{})
+    same=info.get('handle')==configured['handle']
+    problems=[p for p in previous.get('problems',[]) if p['platform']!='qoj']
+    old=[p for p in previous.get('problems',[]) if p['platform']=='qoj'] if same else []
+    incoming=data.get('problems',[])
+    def valid_record(p):
+        url=urlsplit(p.get('url',''))
+        return p.get('platform')=='qoj' and p.get('status')=='AC' and url.scheme=='https' and url.netloc=='qoj.ac' and bool(re.fullmatch(r'/(?:contest/\d+/)?problem/'+re.escape(str(p.get('id'))),url.path))
+    if any(not valid_record(p) for p in incoming):
+        raise ValueError('Invalid verified QOJ metadata')
+    platform={**configured,**(info if same else {}),'last_browser_verified_at':data.get('verified_at')}
+    platform.setdefault('last_ok',None)
+    platform.setdefault('history_complete',True)
+    platform.setdefault('sync_status','blocked')
+    platform.setdefault('error','QOJ automatic access requires browser verification; retained browser-verified records')
+    return {**previous,'platforms':[p for p in previous.get('platforms',[]) if p['id']!='qoj']+[platform],
+            'problems':problems+merge_problems(old,incoming)}
+
+
 def pull_luogu(handle, previous, sleep=time.sleep):
     if not str(handle).isdigit():raise ValueError('洛谷需要数字用户 ID')
     records=[];complete=False;seen_rows=0
@@ -513,7 +543,7 @@ def combine_auto_manual(automatic, manual):
 
 
 def assemble(config, previous, local_problems, local_contests, offline=False, pulls=None):
-    pulls = pulls or {'codeforces': pull_codeforces, 'atcoder': pull_atcoder, 'nowcoder':pull_nowcoder, 'luogu':pull_luogu,'acwing':pull_acwing}
+    pulls = pulls or {'codeforces': pull_codeforces, 'atcoder': pull_atcoder, 'nowcoder':pull_nowcoder, 'luogu':pull_luogu,'acwing':pull_acwing,'qoj':pull_qoj}
     futures = {}
     executor = ThreadPoolExecutor(max_workers=5) if not offline else None
     if executor:
@@ -590,18 +620,27 @@ def atomic_json(path, data):
     temp_path.replace(path)
 
 
-def public_snapshot(config,local_problems,local_contests):
+def public_snapshot(config,local_problems,local_contests,previous=None):
     data=get_json('https://www.djtu.com.cn/api/algoarchive',attempts=1)
     if data.get('schema')!=2 or any(not isinstance(data.get(k),list) for k in ['platforms','problems','contests']):
         raise ValueError('Invalid public snapshot')
     info={p['id']:p for p in data['platforms']}
     expected={p['id']:str(p['handle']) for p in config.get('platforms',[]) if p.get('mode')=='auto' and p.get('handle')}
-    if data.get('owner')!=config.get('owner') or any(str(info.get(k,{}).get('handle'))!=v for k,v in expected.items()):
+    fallback={p['id'] for p in config.get('platforms',[]) if p.get('live_fallback')}
+    missing=set(expected)-set(info)
+    if data.get('owner')!=config.get('owner') or missing-fallback or any(str(info[k].get('handle'))!=v for k,v in expected.items() if k in info):
         raise ValueError('Public snapshot account mismatch')
+    for slug in missing:
+        cached=next((p for p in (previous or {}).get('platforms',[]) if p['id']==slug and str(p.get('handle'))==expected[slug]),None)
+        if not cached:raise ValueError('Missing verified fallback account')
+        data={**data,'platforms':data['platforms']+[cached],
+              'problems':data['problems']+[p for p in previous.get('problems',[]) if p['platform']==slug],
+              'contests':data['contests']+[p for p in previous.get('contests',[]) if p['platform']==slug]}
+        info[slug]=cached
     result=assemble(config,data,local_problems,local_contests,offline=True)
     for p in result['platforms']:
         if p['id'] in expected:
-            for key in ['sync_status','error','last_ok','cursor','history_complete']:p[key]=info[p['id']].get(key)
+            for key in ['sync_status','error','last_ok','cursor','history_complete','last_browser_verified_at']:p[key]=info[p['id']].get(key)
     if data.get('tag_sync'):
         result['tag_sync']={**data['tag_sync'],'total':len(result['problems']),'tagged':sum(bool(p.get('tags')) for p in result['problems'])}
     return result
@@ -620,10 +659,11 @@ def main(argv=None):
     if not config.get('platforms'):
         parser.error('Config must include a nonempty platforms array')
     old = read_json(args.output, {'problems': [], 'contests': [], 'ratings': {}, 'platforms': []})
+    old = verified_seed(config,old)
     problems,contests=manual_problems(args.manual),manual_contests(args.contests)
     result=None
     if args.prefer_live and not args.offline:
-        try:result=public_snapshot(config,problems,contests)
+        try:result=public_snapshot(config,problems,contests,previous=old)
         except Exception:print('warning: public snapshot unavailable; using source adapters and retained cache',file=sys.stderr)
     if result is None:result=assemble(config,old,problems,contests,offline=args.offline)
     atomic_json(args.output, result)

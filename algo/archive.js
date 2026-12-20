@@ -53,10 +53,10 @@
    return list.map(p=>`<tr><td><div class="aa-problem-name"><span class="aa-number">${esc(p.id)}</span><a href="${url(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title||p.id)}</a></div>${p.notes?`<small class="aa-dim">${esc(p.notes)}</small>`:''}${p.code?`<details class="aa-code"><summary>查看已公开的代码</summary><pre><code>${esc(p.code)}</code></pre></details>`:''}</td><td>${badge(p.platform)}</td><td><span class="aa-status ${statusClass(p.status)}">${esc(statusLabel[p.status]||p.status||'归档')}</span></td><td>${rating(p.rating)}${p.level?`<small class="aa-dim">${esc(p.level)}</small>`:''}</td><td class="aa-last">${dt(p.accepted_at||p.updated_at)}</td></tr>`).join('');
  }
  function problemTable(items){return `<div class="aa-table-scroller"><table class="aa-table"><thead><tr><th>题目</th><th>平台</th><th>状态</th><th>难度</th><th>日期</th></tr></thead><tbody>${problemRows(items)}</tbody></table></div>`;}
- function platformCards(list){return `<div class="aa-oj-grid">${list.map(p=>{const n=records().filter(r=>r.platform===p.id);const ac=n.filter(r=>r.status==='AC').length;const sync=p.mode==='auto'?(p.sync_status==='ok'?'自动已同步':p.sync_status==='partial'?'部分同步':['error','blocked'].includes(p.sync_status)?'同步受限':p.handle?'待同步':'未配置账号'):'手动归档';return `<button class="aa-oj-card" data-aa-oj="${esc(p.id)}" data-aa-view="problems" type="button"><span class="aa-oj-icon">${esc(p.short||p.id.slice(0,2))}</span><span class="aa-oj-info"><b>${esc(p.name)}</b><small>${esc(sync)}</small></span><span class="aa-oj-count">${p.mode==='auto'&&!p.last_ok&&['error','blocked','not_configured'].includes(p.sync_status)?'—':ac}<small>AC</small></span></button>`;}).join('')}</div>`;}
+ function platformCards(list){return `<div class="aa-oj-grid">${list.map(p=>{const n=records().filter(r=>r.platform===p.id);const ac=n.filter(r=>r.status==='AC').length;const loginNeeded=p.id==='acwing'&&/AcWing login is unavailable/.test(p.error||'');const sync=p.mode==='auto'?(loginNeeded?'同步需登录授权':p.sync_status==='ok'?'自动已同步':p.sync_status==='partial'?'部分同步':['error','blocked'].includes(p.sync_status)?'自动更新受限':p.handle?'待同步':'未配置账号'):'手动归档';return `<button class="aa-oj-card" data-aa-oj="${esc(p.id)}" data-aa-view="problems" type="button"><span class="aa-oj-icon">${esc(p.short||p.id.slice(0,2))}</span><span class="aa-oj-info"><b>${esc(p.name)}</b><small>${esc(sync)}</small></span><span class="aa-oj-count">${p.mode==='auto'&&!n.length&&!p.last_ok&&['error','blocked','not_configured'].includes(p.sync_status)?'—':ac}<small>AC</small></span></button>`;}).join('')}</div>`;}
  function chart(){const points=state.public?.ratings?.codeforces?.history||[];const good=points.filter(p=>p.rating!=null&&p.time).map(p=>({...p,rating:Number(p.rating)}));if(good.length<2)return empty('有至少两场 Rated 比赛后显示 Rating 曲线');const w=700,h=160,pad=20,min=Math.min(...good.map(p=>p.rating)),max=Math.max(...good.map(p=>p.rating));const spread=Math.max(1,max-min);const coords=good.map((p,i)=>[pad+i*(w-2*pad)/(good.length-1),h-pad-(p.rating-min)/spread*(h-2*pad)]);const line=coords.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');return `<svg class="aa-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Codeforces Rating 变化曲线"><path d="M20 ${h-pad} H${w-pad}" class="aa-chart-axis"/><path d="${line}" class="aa-chart-line" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${coords[coords.length-1][0]}" cy="${coords[coords.length-1][1]}" r="5" class="aa-chart-dot"/><text x="${w-pad}" y="${h-3}" text-anchor="end" class="aa-chart-text">${esc(good[good.length-1].rating)} · ${dt(good[good.length-1].time)}</text><text x="20" y="15" class="aa-chart-text">MAX ${max}</text></svg>`;}
  function analysisPanel(){return globalThis.AAInsights?AAInsights.render({problems:records(),platforms:allPlatforms(),tagSync:state.public?.tag_sync,platform:state.analysisPlatform,year:state.analysisYear}):'';}
- function home(){const ps=records(),ct=contests(),ac=ps.filter(p=>p.status==='AC'),ar=state.local?.algorithms||[];const cf=state.public?.ratings?.codeforces||{};const recent=[...ac].sort((a,b)=>(b.accepted_at||'').localeCompare(a.accepted_at||'')).slice(0,8);const fav=['codeforces','atcoder','nowcoder','luogu','acwing'].map(platform).filter(p=>p.id);return `
+ function home(){const ps=records(),ct=contests(),ac=ps.filter(p=>p.status==='AC'),ar=state.local?.algorithms||[];const cf=state.public?.ratings?.codeforces||{};const recent=[...ac].sort((a,b)=>(b.accepted_at||'').localeCompare(a.accepted_at||'')).slice(0,8);const fav=['codeforces','atcoder','nowcoder','luogu','acwing','qoj'].map(platform).filter(p=>p.id);return `
   <div class="aa-stats"><div class="aa-stat"><span>AC 题目</span><strong>${ac.length}</strong><small>按平台 + 题号去重</small></div><div class="aa-stat"><span>比赛记录</span><strong>${ct.length}</strong><small>自动 + 手动归档</small></div><div class="aa-stat"><span>算法模板</span><strong>${ar.length}</strong><small>由本地 AlgoArchive 导出</small></div><div class="aa-stat"><span>Codeforces Rating</span><strong>${esc(cf.current??'—')}</strong><small>最高 ${esc(cf.max??'—')}</small></div></div>
   ${analysisPanel()}${viewHeader('平台工作区','按 OJ 分类整理和回顾题目')}${platformCards(fav)}
   <div class="aa-block">${viewHeader('最近通过的题目','自动同步的 AC 和手动归档的通过记录','<button class="aa-text-button" data-aa-view="problems" data-aa-oj="all">浏览全部 →</button>')}${problemTable(recent)}</div>
@@ -134,7 +134,20 @@
    state.refreshing=true;
    updateRefreshButton();
    try{
-     const data=await readData(state.liveEndpoint||'/algo/data.json',2);
+     let data=await readData(state.liveEndpoint||'/algo/data.json',2);
+     for(const p of state.publishedFallback?.platforms||[]){
+       const incoming=data.platforms.find(x=>x.id===p.id);
+       if(p.mode==='auto'&&p.handle&&incoming&&incoming.handle!==p.handle)throw Error('Live account mismatch');
+     }
+     // Only configured new platforms survive when an older live API omits them.
+     const known=new Set(data.platforms.map(p=>p.id));
+     const fallback=(state.publishedFallback?.platforms||[]).filter(p=>p.live_fallback&&!known.has(p.id));
+     if(fallback.length){
+       const ids=new Set(fallback.map(p=>p.id));
+       data={...data,platforms:[...data.platforms,...fallback],
+         problems:[...data.problems,...state.publishedFallback.problems.filter(p=>ids.has(p.platform))],
+         contests:[...data.contests,...state.publishedFallback.contests.filter(p=>ids.has(p.platform))]};
+     }
      const changed=data.generated_at!==state.public?.generated_at;
      state.public=data;syncDisplay();
      if(changed||manual){
@@ -160,6 +173,7 @@
    root.dataset.aaInitialized='1';attach(root);
    const [a,b,c,d]=await Promise.allSettled([readData('/algo/data.json',2),readData('/algo/archive.json',1),readJSON('/algo/blog.json'),readJSON('/algo/catalog.json')]);
    state.public=a.status==='fulfilled'?a.value:{platforms:[],problems:[],contests:[],ratings:{}};
+   state.publishedFallback=state.public;
    state.local=b.status==='fulfilled'?b.value:{problems:[],contests:[],algorithms:[],snippets:[],links:[]};
    state.blog=c.status==='fulfilled'&&Array.isArray(c.value.posts)?c.value:{posts:[],templates:[]};
    state.catalog=d.status==='fulfilled'&&Array.isArray(d.value.events)?d.value:{schema:1,events:[],practice:{items:[]},sources:{}};
